@@ -7,24 +7,23 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="CfConfigEmissionFixed" id="CfConfigEmissionFixedResult">
         <result property="id"    column="id"    />
         <result property="name"    column="name"    />
-        <result property="type"    column="type"    />
         <result property="category"    column="category"    />
-        <result property="thresholdValue"    column="threshold_value"    />
+        <result property="type"    column="type"    />
         <result property="energy"    column="energy"    />
+        <result property="thresholdValue"    column="threshold_value"    />
         <result property="remark"    column="remark"    />
     </resultMap>
 
     <sql id="selectCfConfigEmissionFixedVo">
-        select id, name, type, category, threshold_value, energy, remark from cf_config_emission_fixed
+        select id, name, category, type, energy, threshold_value, remark from cf_config_emission_fixed
     </sql>
 
     <select id="selectCfConfigEmissionFixedList" parameterType="CfConfigEmissionFixed" resultMap="CfConfigEmissionFixedResult">
         <include refid="selectCfConfigEmissionFixedVo"/>
         <where>  
             <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
-            <if test="type != null  and type != ''"> and type = #{type}</if>
             <if test="category != null  and category != ''"> and category = #{category}</if>
-            <if test="thresholdValue != null "> and threshold_value = #{thresholdValue}</if>
+            <if test="type != null  and type != ''"> and type = #{type}</if>
         </where>
     </select>
     
@@ -33,24 +32,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where id = #{id}
     </select>
         
-    <insert id="insertCfConfigEmissionFixed" parameterType="CfConfigEmissionFixed">
+    <insert id="insertCfConfigEmissionFixed" parameterType="CfConfigEmissionFixed" useGeneratedKeys="true" keyProperty="id">
         insert into cf_config_emission_fixed
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="id != null">id,</if>
             <if test="name != null and name != ''">name,</if>
-            <if test="type != null">type,</if>
             <if test="category != null">category,</if>
-            <if test="thresholdValue != null">threshold_value,</if>
+            <if test="type != null">type,</if>
             <if test="energy != null">energy,</if>
+            <if test="thresholdValue != null">threshold_value,</if>
             <if test="remark != null">remark,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="id != null">#{id},</if>
             <if test="name != null and name != ''">#{name},</if>
-            <if test="type != null">#{type},</if>
             <if test="category != null">#{category},</if>
-            <if test="thresholdValue != null">#{thresholdValue},</if>
+            <if test="type != null">#{type},</if>
             <if test="energy != null">#{energy},</if>
+            <if test="thresholdValue != null">#{thresholdValue},</if>
             <if test="remark != null">#{remark},</if>
          </trim>
     </insert>
@@ -59,10 +56,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update cf_config_emission_fixed
         <trim prefix="SET" suffixOverrides=",">
             <if test="name != null and name != ''">name = #{name},</if>
-            <if test="type != null">type = #{type},</if>
             <if test="category != null">category = #{category},</if>
-            <if test="thresholdValue != null">threshold_value = #{thresholdValue},</if>
+            <if test="type != null">type = #{type},</if>
             <if test="energy != null">energy = #{energy},</if>
+            <if test="thresholdValue != null">threshold_value = #{thresholdValue},</if>
             <if test="remark != null">remark = #{remark},</if>
         </trim>
         where id = #{id}

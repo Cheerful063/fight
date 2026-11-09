@@ -1,14 +1,13 @@
 package com.neu.carbon.footprint.mapper;
 
-import com.neu.carbon.footprint.domain.CfConfigEmissionFixed;
-
 import java.util.List;
+import com.neu.carbon.footprint.domain.CfConfigEmissionFixed;
 
 /**
  * 固定碳排放Mapper接口
  * 
  * @author neuedu
- * @date 2022-07-22
+ * @date 2026-11-09
  */
 public interface CfConfigEmissionFixedMapper 
 {
