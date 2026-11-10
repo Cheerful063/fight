@@ -194,4 +194,5 @@ public class VMesEquipmentPowerDetailController extends BaseController {
 	public AjaxResult getInfo(@PathVariable("equipmentId") Long equipmentId) {
 		return AjaxResult.success(vMesEquipmentPowerDetailService.selectVMesEquipmentPowerDetailById(equipmentId));
 	}
+
 }
