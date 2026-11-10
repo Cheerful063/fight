@@ -1,20 +1,20 @@
 package com.neu.carbon.mes.domain;
 
+import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.neu.common.annotation.Excel;
-import com.neu.common.core.domain.BaseEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import com.neu.common.annotation.Excel;
+import com.neu.common.core.domain.BaseEntity;
 
-import java.util.Date;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
 /**
  * 设备信息对象 mes_equipment
  * 
  * @author neuedu
- * @date 2022-07-07
+ * @date 2026-11-10
  */
 @ApiModel("设备信息")
 public class MesEquipment extends BaseEntity
@@ -23,12 +23,8 @@ public class MesEquipment extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
-
-    /** 名称 */
-    @ApiModelProperty("名称")
-    @Excel(name = "名称")
-    private String name;
 
     /** 编码 */
     @ApiModelProperty("编码")
@@ -39,6 +35,11 @@ public class MesEquipment extends BaseEntity
     @ApiModelProperty("型号")
     @Excel(name = "型号")
     private String model;
+
+    /** 名称 */
+    @ApiModelProperty("名称")
+    @Excel(name = "名称")
+    private String name;
 
     /** 生产日期 */
     @ApiModelProperty(value="生产日期",example = "2021-09-10")
@@ -70,15 +71,6 @@ public class MesEquipment extends BaseEntity
     {
         return id;
     }
-    public void setName(String name) 
-    {
-        this.name = name;
-    }
-
-    public String getName() 
-    {
-        return name;
-    }
     public void setCode(String code) 
     {
         this.code = code;
@@ -97,15 +89,24 @@ public class MesEquipment extends BaseEntity
     {
         return model;
     }
+    public void setName(String name) 
+    {
+        this.name = name;
+    }
+
+    public String getName() 
+    {
+        return name;
+    }
     public void setProductDate(Date productDate) 
     {
         this.productDate = productDate;
     }
 
-    public Date getProductDate()
-{
-    return productDate;
-}
+    public Date getProductDate() 
+    {
+        return productDate;
+    }
     public void setBatchNo(String batchNo) 
     {
         this.batchNo = batchNo;
@@ -138,9 +139,9 @@ public class MesEquipment extends BaseEntity
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())
-            .append("name", getName())
             .append("code", getCode())
             .append("model", getModel())
+            .append("name", getName())
             .append("productDate", getProductDate())
             .append("batchNo", getBatchNo())
             .append("manufacturer", getManufacturer())

@@ -6,9 +6,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     
     <resultMap type="MesEquipment" id="MesEquipmentResult">
         <result property="id"    column="id"    />
-        <result property="name"    column="name"    />
         <result property="code"    column="code"    />
         <result property="model"    column="model"    />
+        <result property="name"    column="name"    />
         <result property="productDate"    column="product_date"    />
         <result property="batchNo"    column="batch_no"    />
         <result property="manufacturer"    column="manufacturer"    />
@@ -21,19 +21,19 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectMesEquipmentVo">
-        select id, name, code, model, product_date, batch_no, manufacturer, status, remark, create_by, create_time, update_by, update_time from mes_equipment
+        select id, code, model, name, product_date, batch_no, manufacturer, status, remark, create_by, create_time, update_by, update_time from mes_equipment
     </sql>
 
     <select id="selectMesEquipmentList" parameterType="MesEquipment" resultMap="MesEquipmentResult">
         <include refid="selectMesEquipmentVo"/>
         <where>  
-            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
             <if test="code != null  and code != ''"> and code like concat('%', #{code}, '%')</if>
             <if test="model != null  and model != ''"> and model like concat('%', #{model}, '%')</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
             <if test="params.beginProductDate != null and params.beginProductDate != '' and params.endProductDate != null and params.endProductDate != ''"> and product_date between #{params.beginProductDate} and #{params.endProductDate}</if>
             <if test="batchNo != null  and batchNo != ''"> and batch_no like concat('%', #{batchNo}, '%')</if>
             <if test="manufacturer != null  and manufacturer != ''"> and manufacturer like concat('%', #{manufacturer}, '%')</if>
-            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="status != null  and status != ''"> and status like concat('%', #{status}, '%')</if>
         </where>
     </select>
     
@@ -45,9 +45,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <insert id="insertMesEquipment" parameterType="MesEquipment" useGeneratedKeys="true" keyProperty="id">
         insert into mes_equipment
         <trim prefix="(" suffix=")" suffixOverrides=",">
-            <if test="name != null">name,</if>
             <if test="code != null">code,</if>
             <if test="model != null">model,</if>
+            <if test="name != null and name != ''">name,</if>
             <if test="productDate != null">product_date,</if>
             <if test="batchNo != null">batch_no,</if>
             <if test="manufacturer != null">manufacturer,</if>
@@ -59,9 +59,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateTime != null">update_time,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-            <if test="name != null">#{name},</if>
             <if test="code != null">#{code},</if>
             <if test="model != null">#{model},</if>
+            <if test="name != null and name != ''">#{name},</if>
             <if test="productDate != null">#{productDate},</if>
             <if test="batchNo != null">#{batchNo},</if>
             <if test="manufacturer != null">#{manufacturer},</if>
@@ -77,9 +77,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <update id="updateMesEquipment" parameterType="MesEquipment">
         update mes_equipment
         <trim prefix="SET" suffixOverrides=",">
-            <if test="name != null">name = #{name},</if>
             <if test="code != null">code = #{code},</if>
             <if test="model != null">model = #{model},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
             <if test="productDate != null">product_date = #{productDate},</if>
             <if test="batchNo != null">batch_no = #{batchNo},</if>
             <if test="manufacturer != null">manufacturer = #{manufacturer},</if>
