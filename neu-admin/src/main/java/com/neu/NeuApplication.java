@@ -18,4 +18,5 @@ public class NeuApplication
         SpringApplication.run(NeuApplication.class, args);
         System.out.println("(♥◠‿◠)ﾉﾞ  启动成功   ლ(´ڡ`ლ)ﾞ  \n");
     }
+
 }
