@@ -25,12 +25,12 @@ import com.neu.common.utils.poi.ExcelUtil;
 import com.neu.common.core.page.TableDataInfo;
 
 /**
- * 能效检测点Controller
+ * 能效预警Controller
  * 
  * @author neuedu
- * @date 2022-07-22
+ * @date 2026-11-11
  */
-@Api(tags = {"能效检测点"})
+@Api(tags = {"能效预警"})
 @RestController
 @RequestMapping("/cfElectric/checkpoint")
 public class CfElectricCheckpointController extends BaseController
@@ -39,10 +39,10 @@ public class CfElectricCheckpointController extends BaseController
     private ICfElectricCheckpointService cfElectricCheckpointService;
 
     /**
-     * 查询能效检测点列表
+     * 查询能效预警列表
      */
     @GetMapping("/list")
-    @ApiOperation("查询能效检测点列表")
+    @ApiOperation("查询能效预警列表")
     @DynamicResponseParameters(properties = {
 	        @DynamicParameter(name = "total", value = "总记录数"),
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
@@ -57,15 +57,15 @@ public class CfElectricCheckpointController extends BaseController
     }
 
     /**
-     * 导出能效检测点列表
+     * 导出能效预警列表
      */
-    @ApiOperation("导出能效检测点列表")
+    @ApiOperation("导出能效预警列表")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "文件名")
     })
     @PreAuthorize("@ss.hasPermi('cfElectric:checkpoint:export')")
-    @Log(title = "能效检测点", businessType = BusinessType.EXPORT)
+    @Log(title = "能效预警", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public AjaxResult export(CfElectricCheckpoint cfElectricCheckpoint)
     {
@@ -75,9 +75,9 @@ public class CfElectricCheckpointController extends BaseController
     }
 
     /**
-     * 获取能效检测点详细信息
+     * 获取能效预警详细信息
      */
-    @ApiOperation("获取能效检测点详细信息")
+    @ApiOperation("获取能效预警详细信息")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "data", value = "返回业务数据", dataTypeClass = CfElectricCheckpoint.class),
@@ -90,15 +90,15 @@ public class CfElectricCheckpointController extends BaseController
     }
 
     /**
-     * 新增能效检测点
+     * 新增能效预警
      */
-    @ApiOperation("新增能效检测点")
+    @ApiOperation("新增能效预警")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @PreAuthorize("@ss.hasPermi('cfElectric:checkpoint:add')")
-    @Log(title = "能效检测点", businessType = BusinessType.INSERT)
+    @Log(title = "能效预警", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody CfElectricCheckpoint cfElectricCheckpoint)
     {
@@ -106,15 +106,15 @@ public class CfElectricCheckpointController extends BaseController
     }
 
     /**
-     * 修改能效检测点
+     * 修改能效预警
      */
-    @ApiOperation("修改能效检测点")
+    @ApiOperation("修改能效预警")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @PreAuthorize("@ss.hasPermi('cfElectric:checkpoint:edit')")
-    @Log(title = "能效检测点", businessType = BusinessType.UPDATE)
+    @Log(title = "能效预警", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody CfElectricCheckpoint cfElectricCheckpoint)
     {
@@ -122,15 +122,15 @@ public class CfElectricCheckpointController extends BaseController
     }
 
     /**
-     * 删除能效检测点
+     * 删除能效预警
      */
-    @ApiOperation("删除能效检测点")
+    @ApiOperation("删除能效预警")
     @DynamicResponseParameters(properties = {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @PreAuthorize("@ss.hasPermi('cfElectric:checkpoint:remove')")
-    @Log(title = "能效检测点", businessType = BusinessType.DELETE)
+    @Log(title = "能效预警", businessType = BusinessType.DELETE)
 	@DeleteMapping("/{ids}")
     public AjaxResult remove(@PathVariable Long[] ids)
     {
