@@ -1,5 +1,6 @@
 package com.neu.carbon.mes.domain;
 
+import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
@@ -28,7 +29,59 @@ public class MesProductModelDetail extends BaseEntity
     /** 备注 */
     private String detailRemark;
 
-    public void setId(Long id) 
+    /** 物料名称 */
+    @ApiModelProperty("物料名称")
+    @Excel(name = "物料名称")
+    private String materialName;
+
+    /** 型号 */
+    @ApiModelProperty("型号")
+    @Excel(name = "型号")
+    private String materialType;
+
+    /** 规格 */
+    @ApiModelProperty("规格")
+    @Excel(name = "规格")
+    private String materialSpec;
+
+    /** 单位 */
+    @ApiModelProperty("单位")
+    @Excel(name = "单位")
+    private String materialUnit;
+
+    public String getMaterialName() {
+        return materialName;
+    }
+
+    public void setMaterialName(String materialName) {
+        this.materialName = materialName;
+    }
+
+    public String getMaterialType() {
+        return materialType;
+    }
+
+    public void setMaterialType(String materialType) {
+        this.materialType = materialType;
+    }
+
+    public String getMaterialSpec() {
+        return materialSpec;
+    }
+
+    public void setMaterialSpec(String materialSpec) {
+        this.materialSpec = materialSpec;
+    }
+
+    public String getMaterialUnit() {
+        return materialUnit;
+    }
+
+    public void setMaterialUnit(String materialUnit) {
+        this.materialUnit = materialUnit;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }

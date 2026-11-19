@@ -1,0 +1,120 @@
+package com.neu.carbon.mes.domain;
+
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import com.neu.common.annotation.Excel;
+import com.neu.common.core.domain.BaseEntity;
+
+/**
+ * BOM单明细对象 mes_product_bom_detail
+ * 
+ * @author neuedu
+ * @date 2026-11-12
+ */
+public class MesProductBomDetail extends BaseEntity
+{
+    private static final long serialVersionUID = 1L;
+
+    /** 编号 */
+    private Long id;
+
+    /** bom单id */
+    @Excel(name = "bom单id")
+    private Long bomId;
+
+    /** 物料id */
+    @Excel(name = "物料id")
+    private Long materialId;
+
+    /** 用量 */
+    @Excel(name = "用量")
+    private Long usage;
+
+    private String materialName;
+
+    private String materialType;
+
+    private String materialSpec;
+
+    private String materialUnit;
+
+    public String getMaterialName() {
+        return materialName;
+    }
+
+    public void setMaterialName(String materialName) {
+        this.materialName = materialName;
+    }
+
+    public String getMaterialType() {
+        return materialType;
+    }
+
+    public void setMaterialType(String materialType) {
+        this.materialType = materialType;
+    }
+
+    public String getMaterialSpec() {
+        return materialSpec;
+    }
+
+    public void setMaterialSpec(String materialSpec) {
+        this.materialSpec = materialSpec;
+    }
+
+    public String getMaterialUnit() {
+        return materialUnit;
+    }
+
+    public void setMaterialUnit(String materialUnit) {
+        this.materialUnit = materialUnit;
+    }
+
+    public void setId(Long id)
+    {
+        this.id = id;
+    }
+
+    public Long getId() 
+    {
+        return id;
+    }
+    public void setBomId(Long bomId) 
+    {
+        this.bomId = bomId;
+    }
+
+    public Long getBomId() 
+    {
+        return bomId;
+    }
+    public void setMaterialId(Long materialId) 
+    {
+        this.materialId = materialId;
+    }
+
+    public Long getMaterialId() 
+    {
+        return materialId;
+    }
+    public void setUsage(Long usage) 
+    {
+        this.usage = usage;
+    }
+
+    public Long getUsage() 
+    {
+        return usage;
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
+            .append("id", getId())
+            .append("bomId", getBomId())
+            .append("materialId", getMaterialId())
+            .append("usage", getUsage())
+            .append("remark", getRemark())
+            .toString();
+    }
+}

@@ -17,14 +17,24 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <resultMap id="MesProductModelMesProductModelDetailResult" type="MesProductModel" extends="MesProductModelResult">
-        <collection property="mesProductModelDetailList" notNullColumn="id" javaType="java.util.List" resultMap="MesProductModelDetailResult" />
+        <collection property="mesProductModelDetailList" notNullColumn="bid" javaType="java.util.List" resultMap="MesProductModelDetailResult" />
     </resultMap>
 
     <resultMap type="MesProductModelDetail" id="MesProductModelDetailResult">
-        <result property="id"    column="id"    />
+        <result property="id"    column="bid"    />
         <result property="productModelId"    column="product_model_id"    />
         <result property="materialId"    column="material_id"    />
         <result property="detailRemark"    column="detail_remark"    />
+        <result property="materialName"    column="dm_name"    />
+        <result property="materialType"    column="dm_model"    />
+        <result property="materialSpec"    column="dm_spec"    />
+        <result property="materialUnit"    column="dm_unit"    />
+        <result property="materialName" column="material_name" />
+        <result property="materialType" column="material_type" />
+        <result property="materialSpec" column="material_spec" />
+        <result property="materialUnit" column="material_unit" />
+
+
     </resultMap>
 
     <sql id="selectMesProductModelVo">
@@ -37,7 +47,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         m.specification as product_spec, m.unit as product_unit
         from mes_product_model a
         left join wms_material_info m on m.id = a.material_id
-        <where>  
+        <where>
             <if test="modelName != null  and modelName != ''"> and model_name like concat('%', #{modelName}, '%')</if>
         </where>
     </select>
