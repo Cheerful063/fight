@@ -13,7 +13,7 @@ import java.util.List;
  * 工厂建模对象 mes_factory_model
  * 
  * @author neuedu
- * @date 2026-11-06
+ * @date 2026-11-20
  */
 @ApiModel("工厂建模")
 public class MesFactoryModel extends BaseEntity
@@ -34,44 +34,10 @@ public class MesFactoryModel extends BaseEntity
     @Excel(name = "生产线名称")
     private String productLineName;
 
-    /** 产品 */
-    @ApiModelProperty("物料名称")
-    @Excel(name = "物料名称")
-    private String productName;
-
-    /** 型号 */
-    @ApiModelProperty("产品型号")
-    @Excel(name = "产品型号")
-    private String productModel;
-
-    /** 规格 */
-    @ApiModelProperty("产品规格")
-    @Excel(name = "产品规格")
-    private String productSpecification;
-
-    public String getProductName() {
-        return productName;
-    }
-
-    public void setProductName(String productName) {
-        this.productName = productName;
-    }
-
-    public String getProductModel() {
-        return productModel;
-    }
-
-    public void setProductModel(String productModel) {
-        this.productModel = productModel;
-    }
-
-    public String getProductSpecification() {
-        return productSpecification;
-    }
-
-    public void setProductSpecification(String productSpecification) {
-        this.productSpecification = productSpecification;
-    }
+    private String materialName;
+    private String materialUnit;
+    private String materialSpec;
+    private String materialModel;
 
     /** 工厂建模明细信息 */
 	@ApiModelProperty(hidden = true)
@@ -113,6 +79,38 @@ public class MesFactoryModel extends BaseEntity
     public void setMesFactoryModelDetailList(List<MesFactoryModelDetail> mesFactoryModelDetailList)
     {
         this.mesFactoryModelDetailList = mesFactoryModelDetailList;
+    }
+
+    public String getMaterialName() {
+        return materialName;
+    }
+
+    public void setMaterialName(String materialName) {
+        this.materialName = materialName;
+    }
+
+    public String getMaterialUnit() {
+        return materialUnit;
+    }
+
+    public void setMaterialUnit(String materialUnit) {
+        this.materialUnit = materialUnit;
+    }
+
+    public String getMaterialSpec() {
+        return materialSpec;
+    }
+
+    public void setMaterialSpec(String materialSpec) {
+        this.materialSpec = materialSpec;
+    }
+
+    public String getMaterialModel() {
+        return materialModel;
+    }
+
+    public void setMaterialModel(String materialModel) {
+        this.materialModel = materialModel;
     }
 
     @Override

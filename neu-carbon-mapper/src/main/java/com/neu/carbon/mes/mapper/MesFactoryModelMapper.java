@@ -8,7 +8,7 @@ import com.neu.carbon.mes.domain.MesFactoryModelDetail;
  * 工厂建模Mapper接口
  * 
  * @author neuedu
- * @date 2026-11-06
+ * @date 2026-11-20
  */
 public interface MesFactoryModelMapper 
 {

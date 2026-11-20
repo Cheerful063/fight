@@ -1,7 +1,6 @@
 package com.neu.carbon.mes.domain;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
@@ -11,95 +10,86 @@ import java.util.Date;
 
 /**
  * 工厂建模明细对象 mes_factory_model_detail
- *
+ * 
  * @author neuedu
- * @date 2026-11-06
+ * @date 2026-11-20
  */
-public class MesFactoryModelDetail extends BaseEntity {
+public class MesFactoryModelDetail extends BaseEntity
+{
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 编号
-     */
+    /** 编号 */
     private Long id;
 
-    /**
-     * 生产线编号
-     */
+    /** 生产线编号 */
     @Excel(name = "生产线编号")
     private Long productLineId;
 
-    /**
-     * 设备编号
-     */
+    /** 设备编号 */
     @Excel(name = "设备编号")
     private Long equipmentId;
 
-    /**
-     * 名称
-     */
-    @ApiModelProperty("名称")
-    @Excel(name = "名称")
-    private String name;
+    private String equipmentName;
+    private String equipmentCode;
+    private String equipmentModel;
 
-    /**
-     * 编码
-     */
-    @ApiModelProperty("编码")
-    @Excel(name = "编码")
-    private String code;
-
-    /**
-     * 型号
-     */
-    @ApiModelProperty("型号")
-    @Excel(name = "型号")
-    private String model;
-
-    /**
-     * 生产日期
-     */
-    @ApiModelProperty(value = "生产日期", example = "2021-09-10")
     @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "生产日期", width = 30, dateFormat = "yyyy-MM-dd")
     private Date productDate;
 
-    /**
-     * 生产批号
-     */
-    @ApiModelProperty("生产批号")
-    @Excel(name = "生产批号")
     private String batchNo;
-
-    /**
-     * 制造商
-     */
-    @ApiModelProperty("制造商")
-    @Excel(name = "制造商")
     private String manufacturer;
 
-    public String getName() {
-        return name;
+
+    public void setId(Long id) 
+    {
+        this.id = id;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public Long getId() 
+    {
+        return id;
+    }
+    public void setProductLineId(Long productLineId) 
+    {
+        this.productLineId = productLineId;
     }
 
-    public String getCode() {
-        return code;
+    public Long getProductLineId() 
+    {
+        return productLineId;
+    }
+    public void setEquipmentId(Long equipmentId) 
+    {
+        this.equipmentId = equipmentId;
     }
 
-    public void setCode(String code) {
-        this.code = code;
+    public Long getEquipmentId() 
+    {
+        return equipmentId;
     }
 
-    public String getModel() {
-        return model;
+    public String getEquipmentName() {
+        return equipmentName;
     }
 
-    public void setModel(String model) {
-        this.model = model;
+    public void setEquipmentName(String equipmentName) {
+        this.equipmentName = equipmentName;
+    }
+
+    public String getEquipmentCode() {
+        return equipmentCode;
+    }
+
+    public void setEquipmentCode(String equipmentCode) {
+        this.equipmentCode = equipmentCode;
+    }
+
+    public String getEquipmentModel() {
+        return equipmentModel;
+    }
+
+    public void setEquipmentModel(String equipmentModel) {
+        this.equipmentModel = equipmentModel;
     }
 
     public Date getProductDate() {
@@ -126,36 +116,12 @@ public class MesFactoryModelDetail extends BaseEntity {
         this.manufacturer = manufacturer;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setProductLineId(Long productLineId) {
-        this.productLineId = productLineId;
-    }
-
-    public Long getProductLineId() {
-        return productLineId;
-    }
-
-    public void setEquipmentId(Long equipmentId) {
-        this.equipmentId = equipmentId;
-    }
-
-    public Long getEquipmentId() {
-        return equipmentId;
-    }
-
     @Override
     public String toString() {
-        return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
-                .append("id", getId())
-                .append("productLineId", getProductLineId())
-                .append("equipmentId", getEquipmentId())
-                .toString();
+        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
+            .append("id", getId())
+            .append("productLineId", getProductLineId())
+            .append("equipmentId", getEquipmentId())
+            .toString();
     }
 }

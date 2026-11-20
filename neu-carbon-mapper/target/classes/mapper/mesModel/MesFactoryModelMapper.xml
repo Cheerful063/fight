@@ -9,9 +9,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="materialId"    column="material_id"    />
         <result property="productLineName"    column="product_line_name"    />
         <result property="remark"    column="remark"    />
-        <result property="productName"    column="product_name"    />
-        <result property="productModel"    column="product_model"    />
-        <result property="productSpecification"    column="product_specification"    />
     </resultMap>
 
     <resultMap id="MesFactoryModelMesFactoryModelDetailResult" type="MesFactoryModel" extends="MesFactoryModelResult">
@@ -25,25 +22,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectMesFactoryModelVo">
-        select m.id, m.material_id, m.product_line_name, m.remark,
-            mi.name as product_name, mi.model as product_model, mi.specification as product_specification
-        from mes_factory_model m
-        left join wms_material_info mi on mi.id = m.material_id
+        select id, material_id, product_line_name, remark from mes_factory_model
     </sql>
 
     <select id="selectMesFactoryModelList" parameterType="MesFactoryModel" resultMap="MesFactoryModelResult">
         <include refid="selectMesFactoryModelVo"/>
-        <where>
-            <if test="productLineName != null  and productLineName != ''"> and m.product_line_name like concat('%', #{productLineName}, '%')</if>
+        <where>  
+            <if test="productLineName != null  and productLineName != ''"> and product_line_name like concat('%', #{productLineName}, '%')</if>
         </where>
     </select>
-
+    
     <select id="selectMesFactoryModelById" parameterType="Long" resultMap="MesFactoryModelMesFactoryModelDetailResult">
         select a.id, a.material_id, a.product_line_name, a.remark,
-            mi.name as product_name, mi.model as product_model, mi.specification as product_specification,
             b.id, b.product_line_id, b.equipment_id
         from mes_factory_model a
-        left join wms_material_info mi on mi.id = a.material_id
         left join mes_factory_model_detail b on b.product_line_id = a.id
         where a.id = #{id}
     </select>

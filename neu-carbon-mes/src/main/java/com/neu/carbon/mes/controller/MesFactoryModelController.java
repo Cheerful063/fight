@@ -21,13 +21,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.List;
 
 /**
  * 工厂建模Controller
  *
  * @author neuedu
- * @date 2026-11-06
+ * @date 2026-11-20
  */
 @Api(tags = {"工厂建模"})
 @RestController
@@ -35,10 +36,8 @@ import java.util.List;
 public class MesFactoryModelController extends BaseController {
     @Autowired
     private IMesFactoryModelService mesFactoryModelService;
-
     @Autowired
     private IWmsMaterialInfoService wmsMaterialInfoService;
-
     @Autowired
     private IMesEquipmentService mesEquipmentService;
 
@@ -56,13 +55,39 @@ public class MesFactoryModelController extends BaseController {
     public TableDataInfo list(MesFactoryModel mesFactoryModel) {
         startPage();
         List<MesFactoryModel> list = mesFactoryModelService.selectMesFactoryModelList(mesFactoryModel);
-        list.stream().forEach(factorymodel -> {
-            WmsMaterialInfo wmsMaterialInfo = wmsMaterialInfoService.selectWmsMaterialInfoById(factorymodel.getMaterialId());
-            if (null != wmsMaterialInfo) {
-                factorymodel.setProductLineName(wmsMaterialInfo.getName());
-            }
-        });
+        translate(list);
         return getDataTable(list);
+    }
+
+    public void translate(List<MesFactoryModel> list) {
+        List<WmsMaterialInfo> materials = wmsMaterialInfoService.selectWmsMaterialInfoList(new WmsMaterialInfo());
+        List<MesEquipment> mesEquipments = mesEquipmentService.selectMesEquipmentList(new MesEquipment());
+
+        for (MesFactoryModel f : list) {
+            for (WmsMaterialInfo m : materials) {
+                if (m.getId().equals(f.getMaterialId())) {
+                    f.setMaterialName(m.getName());
+                    f.setMaterialModel(m.getModel());
+                    f.setMaterialUnit(m.getUnit());
+                    f.setMaterialSpec(m.getSpecification());
+                }
+            }
+            if (f.getMesFactoryModelDetailList() != null) {
+                for (MesFactoryModelDetail d : f.getMesFactoryModelDetailList()) {
+                    for (MesEquipment e : mesEquipments) {
+                        if (e.getId().equals(d.getEquipmentId())) {
+                            d.setEquipmentName(e.getName());
+                            d.setEquipmentCode(e.getCode());
+                            d.setEquipmentModel(e.getModel());
+                            d.setProductDate(e.getProductDate());
+                            d.setBatchNo(e.getBatchNo());
+                            d.setManufacturer(e.getManufacturer());
+                        }
+                    }
+                }
+            }
+
+        }
     }
 
     /**
@@ -93,27 +118,9 @@ public class MesFactoryModelController extends BaseController {
     })
     @GetMapping(value = "/{id}")
     public AjaxResult getInfo(@PathVariable("id") Long id) {
+//        return AjaxResult.success(mesFactoryModelService.selectMesFactoryModelById(id));
         MesFactoryModel mesFactoryModel = mesFactoryModelService.selectMesFactoryModelById(id);
-        WmsMaterialInfo wmsMaterialInfo = wmsMaterialInfoService.selectWmsMaterialInfoById(mesFactoryModel.getMaterialId());
-        if (null != wmsMaterialInfo) {
-            mesFactoryModel.setProductName(wmsMaterialInfo.getName());
-            mesFactoryModel.setProductModel(wmsMaterialInfo.getModel());
-            mesFactoryModel.setProductSpecification(wmsMaterialInfo.getSpecification());
-        }
-        List<MesFactoryModelDetail> factoryModelDetailList = mesFactoryModel.getMesFactoryModelDetailList();
-        factoryModelDetailList.forEach(mesFactoryModelDetail -> {
-            MesEquipment mesEquipment = mesEquipmentService.selectMesEquipmentById(mesFactoryModelDetail.getEquipmentId());
-            if (null != mesEquipment) {
-                mesFactoryModelDetail.setName(mesEquipment.getName());
-                mesFactoryModelDetail.setCode(mesEquipment.getCode());
-                mesFactoryModelDetail.setModel(mesEquipment.getModel());
-                mesFactoryModelDetail.setProductDate(mesEquipment.getProductDate());
-                mesFactoryModelDetail.setBatchNo(mesEquipment.getBatchNo());
-                mesFactoryModelDetail.setManufacturer(mesEquipment.getManufacturer());
-            }
-        });
-        mesFactoryModel.setMesFactoryModelDetailList(factoryModelDetailList);
-
+        translate(Collections.singletonList(mesFactoryModel));
         return AjaxResult.success(mesFactoryModel);
     }
 
