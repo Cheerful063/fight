@@ -131,6 +131,9 @@ public class MesProductCheck extends BaseEntity
     @ApiModelProperty("检验人")
     private String checkUser;
 
+    @ApiModelProperty("检验人姓名")
+    private String checkUserName;
+
     /** 检验时间 */
     @ApiModelProperty(value="检验时间",example = "2021-09-10 10:20:40")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

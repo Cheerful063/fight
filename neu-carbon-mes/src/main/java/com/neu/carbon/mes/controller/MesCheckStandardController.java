@@ -1,0 +1,158 @@
+package com.neu.carbon.mes.controller;
+
+import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
+import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
+import com.neu.carbon.mes.domain.MesCheckStandard;
+import com.neu.carbon.mes.service.IMesCheckStandardService;
+import com.neu.carbon.wms.domain.WmsMaterialInfo;
+import com.neu.carbon.wms.service.IWmsMaterialInfoService;
+import com.neu.common.annotation.Log;
+import com.neu.common.core.controller.BaseController;
+import com.neu.common.core.domain.AjaxResult;
+import com.neu.common.core.page.TableDataInfo;
+import com.neu.common.enums.BusinessType;
+import com.neu.common.utils.poi.ExcelUtil;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * 质检标准Controller
+ * 
+ * @author neuedu
+ * @date 2026-11-20
+ */
+@Api(tags = {"质检标准"})
+@RestController
+@RequestMapping("/mesCheck/standard")
+public class MesCheckStandardController extends BaseController
+{
+    @Autowired
+    private IMesCheckStandardService mesCheckStandardService;
+    @Autowired
+    private IWmsMaterialInfoService wmsMaterialInfoService;
+
+
+    /**
+     * 查询质检标准列表
+     */
+    @GetMapping("/list")
+    @ApiOperation("查询质检标准列表")
+    @DynamicResponseParameters(properties = {
+	        @DynamicParameter(name = "total", value = "总记录数"),
+            @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
+            @DynamicParameter(name = "rows", value = "返回业务数据（数组类型）", dataTypeClass = MesCheckStandard.class),
+            @DynamicParameter(name = "msg", value = "返回消息内容")
+    })
+    public TableDataInfo list(MesCheckStandard mesCheckStandard)
+    {
+        startPage();
+        List<MesCheckStandard> list = mesCheckStandardService.selectMesCheckStandardList(mesCheckStandard);
+        translate(list);
+        return getDataTable(list);
+    }
+
+    public void translate(List<MesCheckStandard> mesCheckStandardList){
+        List<WmsMaterialInfo> materials = wmsMaterialInfoService.selectWmsMaterialInfoList(new WmsMaterialInfo());
+
+        for (MesCheckStandard s : mesCheckStandardList) {
+            for (WmsMaterialInfo m : materials) {
+                if(m.getId().equals(s.getMaterialId())){
+                    s.setMaterialName(m.getName());
+                    s.setMaterialUnit(m.getUnit());
+                    s.setMaterialModel(m.getModel());
+                    s.setMaterialSpec(m.getSpecification());
+                }
+            }
+        }
+    }
+
+    /**
+     * 导出质检标准列表
+     */
+    @ApiOperation("导出质检标准列表")
+    @DynamicResponseParameters(properties = {
+            @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
+            @DynamicParameter(name = "msg", value = "文件名")
+    })
+    @PreAuthorize("@ss.hasPermi('mesCheck:standard:export')")
+    @Log(title = "质检标准", businessType = BusinessType.EXPORT)
+    @GetMapping("/export")
+    public AjaxResult export(MesCheckStandard mesCheckStandard)
+    {
+        List<MesCheckStandard> list = mesCheckStandardService.selectMesCheckStandardList(mesCheckStandard);
+        ExcelUtil<MesCheckStandard> util = new ExcelUtil<MesCheckStandard>(MesCheckStandard.class);
+        return util.exportExcel(list, "standard");
+    }
+
+    /**
+     * 获取质检标准详细信息
+     */
+    @ApiOperation("获取质检标准详细信息")
+    @DynamicResponseParameters(properties = {
+            @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
+            @DynamicParameter(name = "data", value = "返回业务数据", dataTypeClass = MesCheckStandard.class),
+            @DynamicParameter(name = "msg", value = "返回消息内容")
+    })
+    @GetMapping(value = "/{id}")
+    public AjaxResult getInfo(@PathVariable("id") Long id)
+    {
+//        return AjaxResult.success(mesCheckStandardService.selectMesCheckStandardById(id));
+        MesCheckStandard mesCheckStandard = mesCheckStandardService.selectMesCheckStandardById(id);
+        translate(Collections.singletonList(mesCheckStandard));
+        return  AjaxResult.success(mesCheckStandard);
+    }
+
+    /**
+     * 新增质检标准
+     */
+    @ApiOperation("新增质检标准")
+    @DynamicResponseParameters(properties = {
+            @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
+            @DynamicParameter(name = "msg", value = "返回消息内容")
+    })
+    @PreAuthorize("@ss.hasPermi('mesCheck:standard:add')")
+    @Log(title = "质检标准", businessType = BusinessType.INSERT)
+    @PostMapping
+    public AjaxResult add(@RequestBody MesCheckStandard mesCheckStandard)
+    {
+        return toAjax(mesCheckStandardService.insertMesCheckStandard(mesCheckStandard));
+    }
+
+    /**
+     * 修改质检标准
+     */
+    @ApiOperation("修改质检标准")
+    @DynamicResponseParameters(properties = {
+            @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
+            @DynamicParameter(name = "msg", value = "返回消息内容")
+    })
+    @PreAuthorize("@ss.hasPermi('mesCheck:standard:edit')")
+    @Log(title = "质检标准", businessType = BusinessType.UPDATE)
+    @PutMapping
+    public AjaxResult edit(@RequestBody MesCheckStandard mesCheckStandard)
+    {
+        return toAjax(mesCheckStandardService.updateMesCheckStandard(mesCheckStandard));
+    }
+
+    /**
+     * 删除质检标准
+     */
+    @ApiOperation("删除质检标准")
+    @DynamicResponseParameters(properties = {
+            @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
+            @DynamicParameter(name = "msg", value = "返回消息内容")
+    })
+    @PreAuthorize("@ss.hasPermi('mesCheck:standard:remove')")
+    @Log(title = "质检标准", businessType = BusinessType.DELETE)
+	@DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids)
+    {
+        return toAjax(mesCheckStandardService.deleteMesCheckStandardByIds(ids));
+    }
+}
