@@ -39,7 +39,7 @@ public class MesFactoryModelController extends BaseController {
     @Autowired
     private IWmsMaterialInfoService wmsMaterialInfoService;
     @Autowired
-    private IMesEquipmentService mesEquipmentService;
+    private IMesEquipmentService equipmentService;
 
     /**
      * 查询工厂建模列表
@@ -61,33 +61,33 @@ public class MesFactoryModelController extends BaseController {
 
     public void translate(List<MesFactoryModel> list) {
         List<WmsMaterialInfo> materials = wmsMaterialInfoService.selectWmsMaterialInfoList(new WmsMaterialInfo());
-        List<MesEquipment> mesEquipments = mesEquipmentService.selectMesEquipmentList(new MesEquipment());
+        List<MesEquipment> equipments = equipmentService.selectMesEquipmentList(new MesEquipment());
 
         for (MesFactoryModel f : list) {
             for (WmsMaterialInfo m : materials) {
                 if (m.getId().equals(f.getMaterialId())) {
                     f.setMaterialName(m.getName());
                     f.setMaterialModel(m.getModel());
-                    f.setMaterialUnit(m.getUnit());
                     f.setMaterialSpec(m.getSpecification());
                 }
             }
             if (f.getMesFactoryModelDetailList() != null) {
                 for (MesFactoryModelDetail d : f.getMesFactoryModelDetailList()) {
-                    for (MesEquipment e : mesEquipments) {
+                    for (MesEquipment e : equipments) {
                         if (e.getId().equals(d.getEquipmentId())) {
                             d.setEquipmentName(e.getName());
-                            d.setEquipmentCode(e.getCode());
                             d.setEquipmentModel(e.getModel());
                             d.setProductDate(e.getProductDate());
-                            d.setBatchNo(e.getBatchNo());
-                            d.setManufacturer(e.getManufacturer());
+                            d.setEquipmentCode(e.getCode());
+                            d.setBathNo(e.getBatchNo());
+                            d.setCreateEr(e.getManufacturer());
                         }
                     }
                 }
             }
 
         }
+
     }
 
     /**

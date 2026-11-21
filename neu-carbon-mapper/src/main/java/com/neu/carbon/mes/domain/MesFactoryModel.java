@@ -34,14 +34,13 @@ public class MesFactoryModel extends BaseEntity
     @Excel(name = "生产线名称")
     private String productLineName;
 
-    private String materialName;
-    private String materialUnit;
-    private String materialSpec;
-    private String materialModel;
-
     /** 工厂建模明细信息 */
 	@ApiModelProperty(hidden = true)
     private List<MesFactoryModelDetail> mesFactoryModelDetailList;
+
+    private String materialName;
+    private String materialSpec;
+    private String materialModel;
 
     public void setId(Long id) 
     {
@@ -87,14 +86,6 @@ public class MesFactoryModel extends BaseEntity
 
     public void setMaterialName(String materialName) {
         this.materialName = materialName;
-    }
-
-    public String getMaterialUnit() {
-        return materialUnit;
-    }
-
-    public void setMaterialUnit(String materialUnit) {
-        this.materialUnit = materialUnit;
     }
 
     public String getMaterialSpec() {

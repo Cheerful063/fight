@@ -32,12 +32,10 @@ public class MesFactoryModelDetail extends BaseEntity
     private String equipmentName;
     private String equipmentCode;
     private String equipmentModel;
-
+    private String bathNo;
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date productDate;
-
-    private String batchNo;
-    private String manufacturer;
+    private String createEr;
 
 
     public void setId(Long id) 
@@ -92,6 +90,14 @@ public class MesFactoryModelDetail extends BaseEntity
         this.equipmentModel = equipmentModel;
     }
 
+    public String getBathNo() {
+        return bathNo;
+    }
+
+    public void setBathNo(String bathNo) {
+        this.bathNo = bathNo;
+    }
+
     public Date getProductDate() {
         return productDate;
     }
@@ -100,20 +106,12 @@ public class MesFactoryModelDetail extends BaseEntity
         this.productDate = productDate;
     }
 
-    public String getBatchNo() {
-        return batchNo;
+    public String getCreateEr() {
+        return createEr;
     }
 
-    public void setBatchNo(String batchNo) {
-        this.batchNo = batchNo;
-    }
-
-    public String getManufacturer() {
-        return manufacturer;
-    }
-
-    public void setManufacturer(String manufacturer) {
-        this.manufacturer = manufacturer;
+    public void setCreateEr(String createEr) {
+        this.createEr = createEr;
     }
 
     @Override
