@@ -21,6 +21,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectMesCheckStandardList" parameterType="MesCheckStandard" resultMap="MesCheckStandardResult">
         <include refid="selectMesCheckStandardVo"/>
         <where>
+            <if test="materialName != null  and materialName != ''">
+                and material_id in (
+                select id from wms_material_info
+                where name like concat('%', #{materialName}, '%')
+                )
+            </if>
             <if test="checkItemName != null  and checkItemName != ''"> and check_item_name like concat('%', #{checkItemName}, '%')</if>
             <if test="checkType != null  and checkType != ''"> and check_type like concat('%', #{checkType}, '%')</if>
         </where>

@@ -32,6 +32,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectMesProcessCheckVo"/>
         <where>  
             <if test="serialNo != null  and serialNo != ''"> and serial_no like concat('%', #{serialNo}, '%')</if>
+            <if test="planNo != null  and planNo != ''"> and product_plan_id in
+                (select id from mes_product_plan where serial_no like concat('%', #{planNo},'%'))</if>
+            <if test="jobName != null and jobName != ''">and product_job_id in
+                (select id from mes_product_job where name like concat('%',#{jobName},'%'))</if>
+
+            <if test="materialName != null and materialName != ''">and material_id in
+                (select id from wms_material_info where name like concat('%',#{materialName},'%'))</if>
+
+            <if test="checkItemName != null and checkItemName != ''">and check_standard_id in
+                (select id from mes_check_standard where check_item_name like concat('%',#{checkItemName},'%'))</if>
+
             <if test="productPlanId != null "> and product_plan_id = #{productPlanId}</if>
             <if test="checkValue != null "> and check_value = #{checkValue}</if>
             <if test="maxValue != null "> and max_value = #{maxValue}</if>
