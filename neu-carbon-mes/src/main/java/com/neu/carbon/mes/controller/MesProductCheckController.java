@@ -23,15 +23,14 @@ import java.util.List;
 
 /**
  * 产品检验单Controller
- * 
+ *
  * @author neuedu
  * @date 2026-11-19
  */
 @Api(tags = {"产品检验单"})
 @RestController
 @RequestMapping("/mesCheck/productCheck")
-public class MesProductCheckController extends BaseController
-{
+public class MesProductCheckController extends BaseController {
     @Autowired
     private IMesProductCheckService mesProductCheckService;
     @Autowired
@@ -44,25 +43,25 @@ public class MesProductCheckController extends BaseController
     @GetMapping("/list")
     @ApiOperation("查询产品检验单列表")
     @DynamicResponseParameters(properties = {
-	        @DynamicParameter(name = "total", value = "总记录数"),
+            @DynamicParameter(name = "total", value = "总记录数"),
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "rows", value = "返回业务数据（数组类型）", dataTypeClass = MesProductCheck.class),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    public TableDataInfo list(MesProductCheck mesProductCheck)
-    {
+    public TableDataInfo list(MesProductCheck mesProductCheck) {
+
         startPage();
         List<MesProductCheck> list = mesProductCheckService.selectMesProductCheckList(mesProductCheck);
         translate(list);
         return getDataTable(list);
     }
 
-    public void translate(List<MesProductCheck> list){
+    public void translate(List<MesProductCheck> list) {
         List<SysUser> users = userService.selectUserList(new SysUser());
 
         for (MesProductCheck c : list) {
             for (SysUser u : users) {
-                if(u.getUserId().toString().equals(c.getCheckUser())){
+                if (u.getUserId().toString().equals(c.getCheckUser())) {
                     c.setCheckUserName(u.getUserName());
                 }
             }
@@ -81,8 +80,7 @@ public class MesProductCheckController extends BaseController
     @PreAuthorize("@ss.hasPermi('mesCheck:productCheck:export')")
     @Log(title = "产品检验单", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult export(MesProductCheck mesProductCheck)
-    {
+    public AjaxResult export(MesProductCheck mesProductCheck) {
         List<MesProductCheck> list = mesProductCheckService.selectMesProductCheckList(mesProductCheck);
         ExcelUtil<MesProductCheck> util = new ExcelUtil<MesProductCheck>(MesProductCheck.class);
         return util.exportExcel(list, "productCheck");
@@ -98,8 +96,7 @@ public class MesProductCheckController extends BaseController
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") Long id)
-    {
+    public AjaxResult getInfo(@PathVariable("id") Long id) {
 //        return AjaxResult.success(mesProductCheckService.selectMesProductCheckById(id));
         MesProductCheck mesProductCheck = mesProductCheckService.selectMesProductCheckById(id);
         translate(Collections.singletonList(mesProductCheck));
@@ -117,8 +114,7 @@ public class MesProductCheckController extends BaseController
     @PreAuthorize("@ss.hasPermi('mesCheck:productCheck:add')")
     @Log(title = "产品检验单", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody MesProductCheck mesProductCheck)
-    {
+    public AjaxResult add(@RequestBody MesProductCheck mesProductCheck) {
         return toAjax(mesProductCheckService.insertMesProductCheck(mesProductCheck));
     }
 
@@ -133,8 +129,7 @@ public class MesProductCheckController extends BaseController
     @PreAuthorize("@ss.hasPermi('mesCheck:productCheck:edit')")
     @Log(title = "产品检验单", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody MesProductCheck mesProductCheck)
-    {
+    public AjaxResult edit(@RequestBody MesProductCheck mesProductCheck) {
         return toAjax(mesProductCheckService.updateMesProductCheck(mesProductCheck));
     }
 
@@ -148,9 +143,8 @@ public class MesProductCheckController extends BaseController
     })
     @PreAuthorize("@ss.hasPermi('mesCheck:productCheck:remove')")
     @Log(title = "产品检验单", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable Long[] ids)
-    {
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids) {
         return toAjax(mesProductCheckService.deleteMesProductCheckByIds(ids));
     }
 }

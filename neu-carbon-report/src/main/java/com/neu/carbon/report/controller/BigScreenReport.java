@@ -109,10 +109,10 @@ public class BigScreenReport {
             }
         }
         Map<String, Object> result = new HashMap<>();
-        result.put("barData", barData);
-        result.put("lineData", lineData);
-        result.put("rateData", rateData);
-        result.put("category", category);
+        result.put("barData", barData); //已售金额列表
+        result.put("lineData", lineData); //月计划销售额列表
+        result.put("rateData", rateData); //达成率列表
+        result.put("category", category); //时间月份轴列表
         return AjaxResult.success(result);
     }
 

@@ -78,7 +78,7 @@ public class MesMaterialRequisitionController extends BaseController
 
 
         for (MesMaterialRequisition r : list) {
-            //申请人、审核人（库里存的是用户ID，翻译成姓名）
+            //申请人、审核人
             for (SysUser u : users) {
                 if (u.getUserId().toString().equals(r.getApplyUser())) {
                     r.setApplyUserName(u.getNickName());

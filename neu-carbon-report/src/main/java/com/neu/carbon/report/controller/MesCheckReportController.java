@@ -7,9 +7,11 @@ import com.neu.carbon.mes.service.IMesProductCheckService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
+import com.neu.common.core.domain.entity.SysUser;
 import com.neu.common.core.page.TableDataInfo;
 import com.neu.common.enums.BusinessType;
 import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.system.service.ISysUserService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +33,8 @@ import java.util.List;
 public class MesCheckReportController extends BaseController {
     @Autowired
     private IMesProductCheckService mesProductCheckService;
+    @Autowired
+    private ISysUserService userService;
 
     @GetMapping("/productCheck/list")
     @ApiOperation("查询生产检验列表")
@@ -43,7 +47,20 @@ public class MesCheckReportController extends BaseController {
     public TableDataInfo list(MesProductCheck mesProductCheck) {
         startPage();
         List<MesProductCheck> list = mesProductCheckService.selectQualifiedRateReport(mesProductCheck);
+        translate(list);
         return getDataTable(list);
+    }
+    
+    public void translate(List<MesProductCheck> list){
+        List<SysUser> users = userService.selectUserList(new SysUser());
+
+        for (MesProductCheck c : list) {
+            for (SysUser u : users) {
+                if(u.getUserId().toString().equals(c.getCheckUser())){
+                    c.setCheckUserName(u.getUserName());
+                }
+            }
+        }
     }
 
     @ApiOperation("导出生产检验报表列表")
