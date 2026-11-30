@@ -81,10 +81,10 @@ public class MesMaterialRequisitionController extends BaseController
             //申请人、审核人
             for (SysUser u : users) {
                 if (u.getUserId().toString().equals(r.getApplyUser())) {
-                    r.setApplyUserName(u.getUserName());
+                    r.setApplyUserName(u.getNickName());
                 }
                 if (u.getUserId().toString().equals(r.getAuditUser())) {
-                    r.setAuditUserName(u.getUserName());
+                    r.setAuditUserName(u.getNickName());
                 }
             }
             for (MesProductPlan p : plans) {

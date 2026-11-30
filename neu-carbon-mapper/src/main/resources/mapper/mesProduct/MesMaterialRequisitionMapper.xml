@@ -51,6 +51,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="auditTime != null "> and audit_time like concat(#{auditTime},'%')</if>
             <if test="auditStatus != null  and auditStatus != ''"> and audit_status = #{auditStatus}</if>
             <if test="status != null  and status != ''"> and status = #{status}</if>
+
+            <if test="params.beginRequisitionDate != null and params.beginRequisitionDate != '' and params.endRequisitionDate != null and params.endRequisitionDate != ''">
+                and requisition_date between #{params.beginRequisitionDate} and #{params.endRequisitionDate}
+            </if>
+            <if test="params.beginApplyTime != null and params.beginApplyTime != '' and params.endApplyTime != null and params.endApplyTime != ''">
+                and apply_time between #{params.beginApplyTime} and #{params.endApplyTime}
+            </if>
+            <if test="params.beginAuditTime != null and params.beginAuditTime != '' and params.endAuditTime != null and params.endAuditTime != ''">
+                and audit_time between #{params.beginAuditTime} and #{params.endAuditTime}
+            </if>
         </where>
     </select>
     
