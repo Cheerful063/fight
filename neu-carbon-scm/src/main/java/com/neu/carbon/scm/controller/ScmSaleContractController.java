@@ -71,10 +71,10 @@ public class ScmSaleContractController extends BaseController {
         for (ScmSaleContract scmSaleContract : list) {
             for (SysUser u : users) {
                 if (u.getUserId().toString().equals(scmSaleContract.getApplyUser())) {
-                    scmSaleContract.setApplyUserName(u.getUserName());
+                    scmSaleContract.setApplyUserName(u.getNickName());
                 }
                 if (u.getUserId().toString().equals(scmSaleContract.getAuditUser())) {
-                    scmSaleContract.setAuditUserName(u.getUserName());
+                    scmSaleContract.setAuditUserName(u.getNickName());
                 }
 
             }
