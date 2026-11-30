@@ -44,6 +44,7 @@ public class MesMaterialCheckController extends BaseController {
     @Autowired
     private ISysUserService userService;
 
+
     /**
      * 查询物料检验单列表
      */
@@ -86,6 +87,7 @@ public class MesMaterialCheckController extends BaseController {
                     c.setCheckUserName(u.getUserName());
                 }
             }
+
 
         }
     }

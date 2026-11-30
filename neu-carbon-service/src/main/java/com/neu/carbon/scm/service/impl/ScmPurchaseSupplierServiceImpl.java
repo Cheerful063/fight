@@ -8,10 +8,10 @@ import com.neu.carbon.scm.domain.ScmPurchaseSupplier;
 import com.neu.carbon.scm.service.IScmPurchaseSupplierService;
 
 /**
- * 供应商Service业务层处理
+ * 供应商审核Service业务层处理
  * 
  * @author neuedu
- * @date 2026-11-25
+ * @date 2026-11-26
  */
 @Service
 public class ScmPurchaseSupplierServiceImpl implements IScmPurchaseSupplierService 
@@ -20,10 +20,10 @@ public class ScmPurchaseSupplierServiceImpl implements IScmPurchaseSupplierServi
     private ScmPurchaseSupplierMapper scmPurchaseSupplierMapper;
 
     /**
-     * 查询供应商
+     * 查询供应商审核
      * 
-     * @param id 供应商ID
-     * @return 供应商
+     * @param id 供应商审核ID
+     * @return 供应商审核
      */
     @Override
     public ScmPurchaseSupplier selectScmPurchaseSupplierById(Long id)
@@ -32,10 +32,10 @@ public class ScmPurchaseSupplierServiceImpl implements IScmPurchaseSupplierServi
     }
 
     /**
-     * 查询供应商列表
+     * 查询供应商审核列表
      * 
-     * @param scmPurchaseSupplier 供应商
-     * @return 供应商
+     * @param scmPurchaseSupplier 供应商审核
+     * @return 供应商审核
      */
     @Override
     public List<ScmPurchaseSupplier> selectScmPurchaseSupplierList(ScmPurchaseSupplier scmPurchaseSupplier)
@@ -44,9 +44,9 @@ public class ScmPurchaseSupplierServiceImpl implements IScmPurchaseSupplierServi
     }
 
     /**
-     * 新增供应商
+     * 新增供应商审核
      * 
-     * @param scmPurchaseSupplier 供应商
+     * @param scmPurchaseSupplier 供应商审核
      * @return 结果
      */
     @Override
@@ -56,9 +56,9 @@ public class ScmPurchaseSupplierServiceImpl implements IScmPurchaseSupplierServi
     }
 
     /**
-     * 修改供应商
+     * 修改供应商审核
      * 
-     * @param scmPurchaseSupplier 供应商
+     * @param scmPurchaseSupplier 供应商审核
      * @return 结果
      */
     @Override
@@ -68,9 +68,9 @@ public class ScmPurchaseSupplierServiceImpl implements IScmPurchaseSupplierServi
     }
 
     /**
-     * 批量删除供应商
+     * 批量删除供应商审核
      * 
-     * @param ids 需要删除的供应商ID
+     * @param ids 需要删除的供应商审核ID
      * @return 结果
      */
     @Override
@@ -80,9 +80,9 @@ public class ScmPurchaseSupplierServiceImpl implements IScmPurchaseSupplierServi
     }
 
     /**
-     * 删除供应商信息
+     * 删除供应商审核信息
      * 
-     * @param id 供应商ID
+     * @param id 供应商审核ID
      * @return 结果
      */
     @Override

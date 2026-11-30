@@ -1,21 +1,21 @@
 package com.neu.carbon.scm.domain;
 
-import java.math.BigDecimal;
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  * 采购合同对象 scm_purchase_contract
  * 
  * @author neuedu
- * @date 2026-11-25
+ * @date 2026-11-27
  */
 @ApiModel("采购合同")
 public class ScmPurchaseContract extends BaseEntity
@@ -24,6 +24,7 @@ public class ScmPurchaseContract extends BaseEntity
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
     /** 合同编号 */
@@ -33,7 +34,6 @@ public class ScmPurchaseContract extends BaseEntity
 
     /** 申请id */
     @ApiModelProperty("申请id")
-    @Excel(name = "申请id")
     private Long applyId;
 
     /** 申请编号 */
@@ -45,6 +45,7 @@ public class ScmPurchaseContract extends BaseEntity
     @ApiModelProperty("供应商id")
     @Excel(name = "供应商id")
     private Long supplierId;
+    private String supplierName;
 
     /** 金额 */
     @ApiModelProperty("金额")
@@ -66,6 +67,7 @@ public class ScmPurchaseContract extends BaseEntity
     @ApiModelProperty("申请人")
     @Excel(name = "申请人")
     private String applyUser;
+    private String applyUserName;
 
     /** 申请时间 */
     @ApiModelProperty(value="申请时间",example = "2021-09-10")
@@ -82,6 +84,7 @@ public class ScmPurchaseContract extends BaseEntity
     @ApiModelProperty("审核人")
     @Excel(name = "审核人")
     private String auditUser;
+    private String auditUserName;
 
     /** 审核时间 */
     @ApiModelProperty(value="审核时间",example = "2021-09-10")
@@ -96,8 +99,9 @@ public class ScmPurchaseContract extends BaseEntity
 
     /** 审核意见 */
     @ApiModelProperty("审核意见")
-    @Excel(name = "审核意见")
     private String auditComment;
+
+    private String contactName;
 
     public void setId(Long id) 
     {
@@ -233,6 +237,38 @@ public class ScmPurchaseContract extends BaseEntity
     public String getAuditComment() 
     {
         return auditComment;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public String getContactName() {
+        return contactName;
+    }
+
+    public void setContactName(String contactName) {
+        this.contactName = contactName;
     }
 
     @Override

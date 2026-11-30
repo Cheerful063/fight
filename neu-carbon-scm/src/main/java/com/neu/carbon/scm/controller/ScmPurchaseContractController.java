@@ -1,42 +1,44 @@
 package com.neu.carbon.scm.controller;
 
-import java.util.List;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.neu.carbon.scm.domain.ScmPurchaseContract;
+import com.neu.carbon.scm.domain.ScmPurchaseSupplier;
+import com.neu.carbon.scm.service.IScmPurchaseContractService;
+import com.neu.carbon.scm.service.IScmPurchaseSupplierService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
-import com.neu.common.enums.BusinessType;
-import com.neu.carbon.scm.domain.ScmPurchaseContract;
-import com.neu.carbon.scm.service.IScmPurchaseContractService;
-import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.common.core.domain.entity.SysUser;
 import com.neu.common.core.page.TableDataInfo;
+import com.neu.common.enums.BusinessType;
+import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.system.service.ISysUserService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Collections;
+import java.util.List;
 
 /**
  * 采购合同Controller
- * 
+ *
  * @author neuedu
- * @date 2026-11-25
+ * @date 2026-11-27
  */
 @Api(tags = {"采购合同"})
 @RestController
-@RequestMapping("/scm/purchaseContract")
-public class ScmPurchaseContractController extends BaseController
-{
+@RequestMapping("/purchase/contractAudit")
+public class ScmPurchaseContractController extends BaseController {
     @Autowired
     private IScmPurchaseContractService scmPurchaseContractService;
+    @Autowired
+    private ISysUserService userService;
+    @Autowired
+    private IScmPurchaseSupplierService supplierService;
 
     /**
      * 查询采购合同列表
@@ -44,16 +46,39 @@ public class ScmPurchaseContractController extends BaseController
     @GetMapping("/list")
     @ApiOperation("查询采购合同列表")
     @DynamicResponseParameters(properties = {
-	        @DynamicParameter(name = "total", value = "总记录数"),
+            @DynamicParameter(name = "total", value = "总记录数"),
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "rows", value = "返回业务数据（数组类型）", dataTypeClass = ScmPurchaseContract.class),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    public TableDataInfo list(ScmPurchaseContract scmPurchaseContract)
-    {
+    public TableDataInfo list(ScmPurchaseContract scmPurchaseContract) {
         startPage();
         List<ScmPurchaseContract> list = scmPurchaseContractService.selectScmPurchaseContractList(scmPurchaseContract);
+        translate(list);
         return getDataTable(list);
+    }
+
+    public void translate(List<ScmPurchaseContract> list) {
+        List<SysUser> users = userService.selectUserList(new SysUser());
+        List<ScmPurchaseSupplier> suppliers = supplierService.selectScmPurchaseSupplierList(new ScmPurchaseSupplier());
+
+        for (ScmPurchaseContract scmPurchaseContract : list) {
+            for (SysUser u : users) {
+                if (u.getUserId().toString().equals(scmPurchaseContract.getAuditUser())) {
+                    scmPurchaseContract.setAuditUserName(u.getNickName());
+                }
+                if (u.getUserId().toString().equals(scmPurchaseContract.getApplyUser())) {
+                    scmPurchaseContract.setApplyUserName(u.getNickName());
+                }
+            }
+
+            for (ScmPurchaseSupplier s : suppliers) {
+                if (s.getId().equals(scmPurchaseContract.getSupplierId())) {
+                    scmPurchaseContract.setSupplierName(s.getName());
+                    scmPurchaseContract.setContactName(s.getContact());
+                }
+            }
+        }
     }
 
     /**
@@ -64,14 +89,13 @@ public class ScmPurchaseContractController extends BaseController
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "文件名")
     })
-    @PreAuthorize("@ss.hasPermi('scm:purchaseContract:export')")
+    @PreAuthorize("@ss.hasPermi('purchase:contractAudit:export')")
     @Log(title = "采购合同", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult export(ScmPurchaseContract scmPurchaseContract)
-    {
+    public AjaxResult export(ScmPurchaseContract scmPurchaseContract) {
         List<ScmPurchaseContract> list = scmPurchaseContractService.selectScmPurchaseContractList(scmPurchaseContract);
         ExcelUtil<ScmPurchaseContract> util = new ExcelUtil<ScmPurchaseContract>(ScmPurchaseContract.class);
-        return util.exportExcel(list, "purchaseContract");
+        return util.exportExcel(list, "contractAudit");
     }
 
     /**
@@ -84,9 +108,11 @@ public class ScmPurchaseContractController extends BaseController
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") Long id)
-    {
-        return AjaxResult.success(scmPurchaseContractService.selectScmPurchaseContractById(id));
+    public AjaxResult getInfo(@PathVariable("id") Long id) {
+//        return AjaxResult.success(scmPurchaseContractService.selectScmPurchaseContractById(id));
+        ScmPurchaseContract scmPurchaseContract = scmPurchaseContractService.selectScmPurchaseContractById(id);
+        translate(Collections.singletonList(scmPurchaseContract));
+        return AjaxResult.success(scmPurchaseContract);
     }
 
     /**
@@ -97,11 +123,10 @@ public class ScmPurchaseContractController extends BaseController
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    @PreAuthorize("@ss.hasPermi('scm:purchaseContract:add')")
+    @PreAuthorize("@ss.hasPermi('purchase:contractAudit:add')")
     @Log(title = "采购合同", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody ScmPurchaseContract scmPurchaseContract)
-    {
+    public AjaxResult add(@RequestBody ScmPurchaseContract scmPurchaseContract) {
         return toAjax(scmPurchaseContractService.insertScmPurchaseContract(scmPurchaseContract));
     }
 
@@ -113,11 +138,10 @@ public class ScmPurchaseContractController extends BaseController
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    @PreAuthorize("@ss.hasPermi('scm:purchaseContract:edit')")
+    @PreAuthorize("@ss.hasPermi('purchase:contractAudit:edit')")
     @Log(title = "采购合同", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody ScmPurchaseContract scmPurchaseContract)
-    {
+    public AjaxResult edit(@RequestBody ScmPurchaseContract scmPurchaseContract) {
         return toAjax(scmPurchaseContractService.updateScmPurchaseContract(scmPurchaseContract));
     }
 
@@ -129,11 +153,10 @@ public class ScmPurchaseContractController extends BaseController
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    @PreAuthorize("@ss.hasPermi('scm:purchaseContract:remove')")
+    @PreAuthorize("@ss.hasPermi('purchase:contractAudit:remove')")
     @Log(title = "采购合同", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable Long[] ids)
-    {
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids) {
         return toAjax(scmPurchaseContractService.deleteScmPurchaseContractByIds(ids));
     }
 }

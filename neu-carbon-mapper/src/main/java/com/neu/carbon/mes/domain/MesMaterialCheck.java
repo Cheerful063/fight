@@ -32,8 +32,8 @@ public class MesMaterialCheck extends BaseEntity
     private String serialNo;
 
     /** 领料单号 */
-    @ApiModelProperty("领料单号")
-    @Excel(name = "领料单号")
+    @ApiModelProperty("领料单编号")
+    @Excel(name = "领料单编号")
     private Long materialRequisitionId;
 
     /** 领料单流水 */
@@ -285,6 +285,7 @@ public class MesMaterialCheck extends BaseEntity
     public void setCheckUserName(String checkUserName) {
         this.checkUserName = checkUserName;
     }
+
 
     @Override
     public String toString() {

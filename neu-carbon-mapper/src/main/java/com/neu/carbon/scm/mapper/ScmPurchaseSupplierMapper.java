@@ -4,55 +4,55 @@ import java.util.List;
 import com.neu.carbon.scm.domain.ScmPurchaseSupplier;
 
 /**
- * 供应商Mapper接口
+ * 供应商审核Mapper接口
  * 
  * @author neuedu
- * @date 2026-11-25
+ * @date 2026-11-26
  */
 public interface ScmPurchaseSupplierMapper 
 {
     /**
-     * 查询供应商
+     * 查询供应商审核
      * 
-     * @param id 供应商ID
-     * @return 供应商
+     * @param id 供应商审核ID
+     * @return 供应商审核
      */
     public ScmPurchaseSupplier selectScmPurchaseSupplierById(Long id);
 
     /**
-     * 查询供应商列表
+     * 查询供应商审核列表
      * 
-     * @param scmPurchaseSupplier 供应商
-     * @return 供应商集合
+     * @param scmPurchaseSupplier 供应商审核
+     * @return 供应商审核集合
      */
     public List<ScmPurchaseSupplier> selectScmPurchaseSupplierList(ScmPurchaseSupplier scmPurchaseSupplier);
 
     /**
-     * 新增供应商
+     * 新增供应商审核
      * 
-     * @param scmPurchaseSupplier 供应商
+     * @param scmPurchaseSupplier 供应商审核
      * @return 结果
      */
     public int insertScmPurchaseSupplier(ScmPurchaseSupplier scmPurchaseSupplier);
 
     /**
-     * 修改供应商
+     * 修改供应商审核
      * 
-     * @param scmPurchaseSupplier 供应商
+     * @param scmPurchaseSupplier 供应商审核
      * @return 结果
      */
     public int updateScmPurchaseSupplier(ScmPurchaseSupplier scmPurchaseSupplier);
 
     /**
-     * 删除供应商
+     * 删除供应商审核
      * 
-     * @param id 供应商ID
+     * @param id 供应商审核ID
      * @return 结果
      */
     public int deleteScmPurchaseSupplierById(Long id);
 
     /**
-     * 批量删除供应商
+     * 批量删除供应商审核
      * 
      * @param ids 需要删除的数据ID
      * @return 结果
