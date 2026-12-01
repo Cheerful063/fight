@@ -60,10 +60,10 @@ public class ScmPurchaseApplyController extends BaseController {
         for (ScmPurchaseApply scmPurchaseApply : list) {
             for (SysUser u : users) {
                 if (u.getUserId().toString().equals(scmPurchaseApply.getAuditUser())) {
-                    scmPurchaseApply.setAuditUserName(u.getUserName());
+                    scmPurchaseApply.setAuditUserName(u.getNickName());
                 }
                 if (u.getUserId().toString().equals(scmPurchaseApply.getApplyUser())) {
-                    scmPurchaseApply.setApplyUserName(u.getUserName());
+                    scmPurchaseApply.setApplyUserName(u.getNickName());
                 }
             }
         }
