@@ -7,7 +7,7 @@ import com.neu.carbon.wms.domain.WmsCarrierApply;
  * 产品承运申请Service接口
  * 
  * @author neuedu
- * @date 2026-11-30
+ * @date 2026-12-01
  */
 public interface IWmsCarrierApplyService 
 {

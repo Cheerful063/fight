@@ -9,12 +9,13 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 产品承运申请对象 wms_carrier_apply
  * 
  * @author neuedu
- * @date 2026-11-30
+ * @date 2026-12-01
  */
 @ApiModel("产品承运申请")
 public class WmsCarrierApply extends BaseEntity
@@ -26,9 +27,9 @@ public class WmsCarrierApply extends BaseEntity
     @Excel(name = "编号")
     private Long id;
 
-    /** 流水号 */
-    @ApiModelProperty("流水号")
-    @Excel(name = "流水号")
+    /** 单据号 */
+    @ApiModelProperty("单据号")
+    @Excel(name = "单据号")
     private String serialNo;
 
     /** 客户id */
@@ -75,18 +76,18 @@ public class WmsCarrierApply extends BaseEntity
     @ApiModelProperty("出库单id")
     private Long outWarehouseId;
 
-    /** 出库单流水号 */
-    @ApiModelProperty("出库单流水号")
-    @Excel(name = "出库单流水号")
+    /** 出库单号 */
+    @ApiModelProperty("出库单号")
+    @Excel(name = "出库单号")
     private String outWarehouseNo;
 
-    /** 销售发货单id */
-    @ApiModelProperty("销售发货单id")
+    /** 发货单id */
+    @ApiModelProperty("发货单id")
     private Long saleDeliveryId;
 
-    /** 销售发货单流水号 */
-    @ApiModelProperty("销售发货单流水号")
-    @Excel(name = "销售发货单流水号")
+    /** 发货单流水号 */
+    @ApiModelProperty("发货单流水号")
+    @Excel(name = "发货单流水号")
     private String saleDeliveryNo;
 
     /** 收货地址 */
@@ -124,7 +125,43 @@ public class WmsCarrierApply extends BaseEntity
     @JsonFormat(pattern = "yyyy-MM-dd")
     private Date deliveryDate;
 
-    public void setId(Long id) 
+    /** 产品承运申请明细信息 */
+	@ApiModelProperty(hidden = true)
+    private List<WmsCarrierApplyDetail> wmsCarrierApplyDetailList;
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public String getCarrierUserName() {
+        return carrierUserName;
+    }
+
+    public void setCarrierUserName(String carrierUserName) {
+        this.carrierUserName = carrierUserName;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -305,36 +342,14 @@ public class WmsCarrierApply extends BaseEntity
         return deliveryDate;
     }
 
-    public String getCustomerName() {
-        return customerName;
+    public List<WmsCarrierApplyDetail> getWmsCarrierApplyDetailList()
+    {
+        return wmsCarrierApplyDetailList;
     }
 
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
-    }
-
-    public String getApplyUserName() {
-        return applyUserName;
-    }
-
-    public void setApplyUserName(String applyUserName) {
-        this.applyUserName = applyUserName;
-    }
-
-    public String getAuditUserName() {
-        return auditUserName;
-    }
-
-    public void setAuditUserName(String auditUserName) {
-        this.auditUserName = auditUserName;
-    }
-
-    public String getCarrierUserName() {
-        return carrierUserName;
-    }
-
-    public void setCarrierUserName(String carrierUserName) {
-        this.carrierUserName = carrierUserName;
+    public void setWmsCarrierApplyDetailList(List<WmsCarrierApplyDetail> wmsCarrierApplyDetailList)
+    {
+        this.wmsCarrierApplyDetailList = wmsCarrierApplyDetailList;
     }
 
     @Override
@@ -361,6 +376,7 @@ public class WmsCarrierApply extends BaseEntity
             .append("remark", getRemark())
             .append("auditComment", getAuditComment())
             .append("deliveryDate", getDeliveryDate())
+            .append("wmsCarrierApplyDetailList", getWmsCarrierApplyDetailList())
             .toString();
     }
 }

@@ -2,12 +2,13 @@ package com.neu.carbon.wms.mapper;
 
 import java.util.List;
 import com.neu.carbon.wms.domain.WmsCarrierApply;
+import com.neu.carbon.wms.domain.WmsCarrierApplyDetail;
 
 /**
  * 产品承运申请Mapper接口
  * 
  * @author neuedu
- * @date 2026-11-30
+ * @date 2026-12-01
  */
 public interface WmsCarrierApplyMapper 
 {
@@ -58,4 +59,29 @@ public interface WmsCarrierApplyMapper
      * @return 结果
      */
     public int deleteWmsCarrierApplyByIds(Long[] ids);
+
+    /**
+     * 批量删除产品承运申请明细
+     * 
+     * @param ids 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteWmsCarrierApplyDetailByCarrierApplyIds(Long[] ids);
+    
+    /**
+     * 批量新增产品承运申请明细
+     * 
+     * @param wmsCarrierApplyDetailList 产品承运申请明细列表
+     * @return 结果
+     */
+    public int batchWmsCarrierApplyDetail(List<WmsCarrierApplyDetail> wmsCarrierApplyDetailList);
+    
+
+    /**
+     * 通过产品承运申请ID删除产品承运申请明细信息
+     * 
+     * @param id 需要删除的数据ID
+     * @return 结果
+     */
+    public int deleteWmsCarrierApplyDetailByCarrierApplyId(Long id);
 }

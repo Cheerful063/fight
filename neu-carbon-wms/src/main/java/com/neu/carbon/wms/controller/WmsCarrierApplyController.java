@@ -4,8 +4,8 @@ import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
 import com.neu.carbon.scm.domain.ScmSaleCustomer;
 import com.neu.carbon.scm.service.IScmSaleCustomerService;
-import com.neu.carbon.wms.domain.WmsCarrierApply;
-import com.neu.carbon.wms.service.IWmsCarrierApplyService;
+import com.neu.carbon.wms.domain.*;
+import com.neu.carbon.wms.service.*;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
@@ -27,18 +27,26 @@ import java.util.List;
  * 产品承运申请Controller
  *
  * @author neuedu
- * @date 2026-11-30
+ * @date 2026-12-01
  */
 @Api(tags = {"产品承运申请"})
 @RestController
-@RequestMapping("/transportApply/carrierApplyAudit")
+@RequestMapping("/transportApply/carrierApply")
 public class WmsCarrierApplyController extends BaseController {
     @Autowired
     private IWmsCarrierApplyService wmsCarrierApplyService;
     @Autowired
+    private IScmSaleCustomerService customerService;
+    @Autowired
     private ISysUserService userService;
     @Autowired
-    private IScmSaleCustomerService customerService;
+    private IWmsMaterialInfoService materialInfoService;
+    @Autowired
+    private IWmsWarehouseService warehouseService;
+    @Autowired
+    private IWmsWarehouseRegionService regionService;
+    @Autowired
+    private IWmsWarehouseLocationService locationService;
 
     /**
      * 查询产品承运申请列表
@@ -59,8 +67,12 @@ public class WmsCarrierApplyController extends BaseController {
     }
 
     public void translate(List<WmsCarrierApply> list) {
-        List<SysUser> users = userService.selectUserList(new SysUser());
         List<ScmSaleCustomer> customers = customerService.selectScmSaleCustomerList(new ScmSaleCustomer());
+        List<SysUser> users = userService.selectUserList(new SysUser());
+        List<WmsMaterialInfo> materials = materialInfoService.selectWmsMaterialInfoList(new WmsMaterialInfo());
+        List<WmsWarehouse> wmsWarehouses = warehouseService.selectWmsWarehouseList(new WmsWarehouse());
+        List<WmsWarehouseRegion> regions = regionService.selectWmsWarehouseRegionList(new WmsWarehouseRegion());
+        List<WmsWarehouseLocation> locations = locationService.selectWmsWarehouseLocationList(new WmsWarehouseLocation());
 
         for (WmsCarrierApply wmsCarrierApply : list) {
             for (SysUser u : users) {
@@ -70,13 +82,43 @@ public class WmsCarrierApplyController extends BaseController {
                 if (u.getUserId().toString().equals(wmsCarrierApply.getAuditUser())) {
                     wmsCarrierApply.setAuditUserName(u.getNickName());
                 }
-                if (u.getUserId().toString().equals(wmsCarrierApply.getCarrierUser())) {
+                if(u.getUserId().toString().equals(wmsCarrierApply.getCarrierUser())){
                     wmsCarrierApply.setCarrierUserName(u.getNickName());
                 }
             }
+
             for (ScmSaleCustomer c : customers) {
                 if (c.getId().equals(wmsCarrierApply.getCustomerId())) {
                     wmsCarrierApply.setCustomerName(c.getName());
+                }
+            }
+            if(wmsCarrierApply.getWmsCarrierApplyDetailList() != null){
+                for (WmsCarrierApplyDetail w : wmsCarrierApply.getWmsCarrierApplyDetailList()) {
+                    for (WmsMaterialInfo m : materials) {
+                        if(m.getId().equals(w.getMaterialId())){
+                            w.setMaterialName(m.getName());
+                            w.setMaterialUnit(m.getUnit());
+                            w.setMaterialSpec(m.getSpecification());
+                            w.setMaterialModel(m.getModel());
+                        }
+                    }
+                    for (WmsWarehouse h : wmsWarehouses) {
+                        if(h.getId().equals(w.getWarehouseId())){
+                            w.setWarehouseName(h.getName());
+                        }
+                    }
+                    for (WmsWarehouseRegion r : regions) {
+                        if(r.getId().equals(w.getWhRegionId())){
+                            w.setRegionName(r.getName());
+                        }
+                    }
+                    for (WmsWarehouseLocation l : locations) {
+                        if(l.getId().equals(w.getWhLocationId())){
+                            w.setLocationName(l.getName());
+                        }
+                    }
+
+
                 }
             }
         }
@@ -90,13 +132,13 @@ public class WmsCarrierApplyController extends BaseController {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "文件名")
     })
-    @PreAuthorize("@ss.hasPermi('transportApply:carrierApplyAudit:export')")
+    @PreAuthorize("@ss.hasPermi('transportApply:carrierApply:export')")
     @Log(title = "产品承运申请", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
     public AjaxResult export(WmsCarrierApply wmsCarrierApply) {
         List<WmsCarrierApply> list = wmsCarrierApplyService.selectWmsCarrierApplyList(wmsCarrierApply);
         ExcelUtil<WmsCarrierApply> util = new ExcelUtil<WmsCarrierApply>(WmsCarrierApply.class);
-        return util.exportExcel(list, "carrierApplyAudit");
+        return util.exportExcel(list, "carrierApply");
     }
 
     /**
@@ -124,7 +166,7 @@ public class WmsCarrierApplyController extends BaseController {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    @PreAuthorize("@ss.hasPermi('transportApply:carrierApplyAudit:add')")
+    @PreAuthorize("@ss.hasPermi('transportApply:carrierApply:add')")
     @Log(title = "产品承运申请", businessType = BusinessType.INSERT)
     @PostMapping
     public AjaxResult add(@RequestBody WmsCarrierApply wmsCarrierApply) {
@@ -139,7 +181,7 @@ public class WmsCarrierApplyController extends BaseController {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    @PreAuthorize("@ss.hasPermi('transportApply:carrierApplyAudit:edit')")
+    @PreAuthorize("@ss.hasPermi('transportApply:carrierApply:edit')")
     @Log(title = "产品承运申请", businessType = BusinessType.UPDATE)
     @PutMapping
     public AjaxResult edit(@RequestBody WmsCarrierApply wmsCarrierApply) {
@@ -154,7 +196,7 @@ public class WmsCarrierApplyController extends BaseController {
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    @PreAuthorize("@ss.hasPermi('transportApply:carrierApplyAudit:remove')")
+    @PreAuthorize("@ss.hasPermi('transportApply:carrierApply:remove')")
     @Log(title = "产品承运申请", businessType = BusinessType.DELETE)
     @DeleteMapping("/{ids}")
     public AjaxResult remove(@PathVariable Long[] ids) {
