@@ -1,42 +1,44 @@
 package com.neu.carbon.mes.controller;
 
-import java.util.List;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.neu.carbon.mes.domain.MesProductPlan;
+import com.neu.carbon.mes.domain.MesProject;
+import com.neu.carbon.mes.service.IMesProductPlanService;
+import com.neu.carbon.mes.service.IMesProjectService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
-import com.neu.common.enums.BusinessType;
-import com.neu.carbon.mes.domain.MesProductPlan;
-import com.neu.carbon.mes.service.IMesProductPlanService;
-import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.common.core.domain.entity.SysUser;
 import com.neu.common.core.page.TableDataInfo;
+import com.neu.common.enums.BusinessType;
+import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.system.service.ISysUserService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Collections;
+import java.util.List;
 
 /**
  * 生产计划Controller
- * 
+ *
  * @author neuedu
  * @date 2026-11-17
  */
 @Api(tags = {"生产计划"})
 @RestController
 @RequestMapping("/mesPlan/productPlan")
-public class MesProductPlanController extends BaseController
-{
+public class MesProductPlanController extends BaseController {
     @Autowired
     private IMesProductPlanService mesProductPlanService;
+    @Autowired
+    private ISysUserService userService;
+    @Autowired
+    private IMesProjectService projectService;
 
     /**
      * 查询生产计划列表
@@ -44,16 +46,37 @@ public class MesProductPlanController extends BaseController
     @GetMapping("/list")
     @ApiOperation("查询生产计划列表")
     @DynamicResponseParameters(properties = {
-	        @DynamicParameter(name = "total", value = "总记录数"),
+            @DynamicParameter(name = "total", value = "总记录数"),
             @DynamicParameter(name = "code", value = "状态码，200正确，其他错误"),
             @DynamicParameter(name = "rows", value = "返回业务数据（数组类型）", dataTypeClass = MesProductPlan.class),
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
-    public TableDataInfo list(MesProductPlan mesProductPlan)
-    {
+    public TableDataInfo list(MesProductPlan mesProductPlan) {
         startPage();
         List<MesProductPlan> list = mesProductPlanService.selectMesProductPlanList(mesProductPlan);
+        translate(list);
         return getDataTable(list);
+    }
+
+    public void translate(List<MesProductPlan> list) {
+        List<SysUser> users = userService.selectUserList(new SysUser());
+        List<MesProject> mesProjects = projectService.selectMesProjectList(new MesProject());
+
+        for (MesProductPlan mesProductPlan : list) {
+            for (SysUser u : users) {
+                if (u.getUserId().toString().equals(mesProductPlan.getApplyUser())) {
+                    mesProductPlan.setApplyUserName(u.getNickName());
+                }
+                if (u.getUserId().toString().equals(mesProductPlan.getAuditUser())) {
+                    mesProductPlan.setAuditUserName(u.getNickName());
+                }
+            }
+            for (MesProject m : mesProjects) {
+                if (m.getId().equals(mesProductPlan.getProjectId())) {
+                    mesProductPlan.setProjectName(m.getName());
+                }
+            }
+        }
     }
 
     /**
@@ -67,8 +90,7 @@ public class MesProductPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('mesPlan:productPlan:export')")
     @Log(title = "生产计划", businessType = BusinessType.EXPORT)
     @GetMapping("/export")
-    public AjaxResult export(MesProductPlan mesProductPlan)
-    {
+    public AjaxResult export(MesProductPlan mesProductPlan) {
         List<MesProductPlan> list = mesProductPlanService.selectMesProductPlanList(mesProductPlan);
         ExcelUtil<MesProductPlan> util = new ExcelUtil<MesProductPlan>(MesProductPlan.class);
         return util.exportExcel(list, "productPlan");
@@ -84,9 +106,11 @@ public class MesProductPlanController extends BaseController
             @DynamicParameter(name = "msg", value = "返回消息内容")
     })
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") Long id)
-    {
-        return AjaxResult.success(mesProductPlanService.selectMesProductPlanById(id));
+    public AjaxResult getInfo(@PathVariable("id") Long id) {
+//        return AjaxResult.success(mesProductPlanService.selectMesProductPlanById(id));
+        MesProductPlan mesProductPlan = mesProductPlanService.selectMesProductPlanById(id);
+        translate(Collections.singletonList(mesProductPlan));
+        return AjaxResult.success(mesProductPlan);
     }
 
     /**
@@ -100,8 +124,7 @@ public class MesProductPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('mesPlan:productPlan:add')")
     @Log(title = "生产计划", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody MesProductPlan mesProductPlan)
-    {
+    public AjaxResult add(@RequestBody MesProductPlan mesProductPlan) {
         return toAjax(mesProductPlanService.insertMesProductPlan(mesProductPlan));
     }
 
@@ -116,8 +139,7 @@ public class MesProductPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('mesPlan:productPlan:edit')")
     @Log(title = "生产计划", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody MesProductPlan mesProductPlan)
-    {
+    public AjaxResult edit(@RequestBody MesProductPlan mesProductPlan) {
         return toAjax(mesProductPlanService.updateMesProductPlan(mesProductPlan));
     }
 
@@ -131,9 +153,8 @@ public class MesProductPlanController extends BaseController
     })
     @PreAuthorize("@ss.hasPermi('mesPlan:productPlan:remove')")
     @Log(title = "生产计划", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable Long[] ids)
-    {
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids) {
         return toAjax(mesProductPlanService.deleteMesProductPlanByIds(ids));
     }
 }

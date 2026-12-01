@@ -52,6 +52,7 @@ public class ScmSaleOrder extends BaseEntity
     @ApiModelProperty("申请人")
     @Excel(name = "申请人")
     private String applyUser;
+    private String applyUserName;
 
     /** 申请时间 */
     @ApiModelProperty(value="申请时间",example = "2021-09-10")
@@ -68,6 +69,7 @@ public class ScmSaleOrder extends BaseEntity
     @ApiModelProperty("审核人")
     @Excel(name = "审核人")
     private String auditUser;
+    private String auditUserName;
 
     /** 审核时间 */
     @ApiModelProperty(value="审核时间",example = "2021-09-10")
@@ -200,6 +202,22 @@ public class ScmSaleOrder extends BaseEntity
 
     public void setCustomerName(String customerName) {
         this.customerName = customerName;
+    }
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
     }
 
     @Override

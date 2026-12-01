@@ -9,9 +9,11 @@ import com.neu.carbon.scm.service.IScmSaleOrderService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
+import com.neu.common.core.domain.entity.SysUser;
 import com.neu.common.core.page.TableDataInfo;
 import com.neu.common.enums.BusinessType;
 import com.neu.common.utils.poi.ExcelUtil;
+import com.neu.system.service.ISysUserService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +37,8 @@ public class ScmSaleOrderController extends BaseController {
     private IScmSaleOrderService scmSaleOrderService;
     @Autowired
     private IScmSaleCustomerService customerService;
+    @Autowired
+    private ISysUserService userService;
 
     /**
      * 查询销售订单列表
@@ -56,11 +60,20 @@ public class ScmSaleOrderController extends BaseController {
 
     public void translate(List<ScmSaleOrder> list) {
         List<ScmSaleCustomer> customers = customerService.selectScmSaleCustomerList(new ScmSaleCustomer());
+        List<SysUser> users = userService.selectUserList(new SysUser());
 
         for (ScmSaleOrder scmSaleOrder : list) {
             for (ScmSaleCustomer c : customers) {
                 if (c.getId().equals(scmSaleOrder.getCustomerId())) {
                     scmSaleOrder.setCustomerName(c.getName());
+                }
+            }
+            for (SysUser u : users) {
+                if(u.getUserId().toString().equals(scmSaleOrder.getApplyUser())){
+                    scmSaleOrder.setApplyUserName(u.getNickName());
+                }
+                if(u.getUserId().toString().equals(scmSaleOrder.getAuditUser())){
+                    scmSaleOrder.setAuditUserName(u.getNickName());
                 }
             }
         }

@@ -1,14 +1,14 @@
 package com.neu.carbon.mes.domain;
 
-import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.neu.common.annotation.Excel;
 import com.neu.common.core.domain.BaseEntity;
-
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import java.util.Date;
 
 /**
  * 生产计划对象 mes_product_plan
@@ -55,6 +55,7 @@ public class MesProductPlan extends BaseEntity
     @ApiModelProperty("申请人")
     @Excel(name = "申请人")
     private String applyUser;
+    private String applyUserName;
 
     /** 申请时间 */
     @ApiModelProperty(value="申请时间",example = "2021-09-10")
@@ -71,6 +72,7 @@ public class MesProductPlan extends BaseEntity
     @ApiModelProperty("审核人")
     @Excel(name = "审核人")
     private String auditUser;
+    private String auditUserName;
 
     /** 审核时间 */
     @ApiModelProperty(value="审核时间",example = "2021-09-10")
@@ -87,6 +89,8 @@ public class MesProductPlan extends BaseEntity
     @ApiModelProperty("审核状态：0审核：未通过1审核通过")
     @Excel(name = "审核状态：0审核：未通过1审核通过")
     private String auditStatus;
+
+    private String projectName;
 
     public void setId(Long id) 
     {
@@ -204,6 +208,30 @@ public class MesProductPlan extends BaseEntity
     public String getAuditStatus() 
     {
         return auditStatus;
+    }
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public String getProjectName() {
+        return projectName;
+    }
+
+    public void setProjectName(String projectName) {
+        this.projectName = projectName;
     }
 
     @Override
