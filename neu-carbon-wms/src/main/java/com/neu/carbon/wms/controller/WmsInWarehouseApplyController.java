@@ -69,10 +69,10 @@ public class WmsInWarehouseApplyController extends BaseController {
         for (WmsInWarehouseApply wmsInWarehouseApply : list) {
             for (SysUser u : users) {
                 if (u.getUserId().toString().equals(wmsInWarehouseApply.getApplyUser())) {
-                    wmsInWarehouseApply.setApplyUserName(u.getUserName());
+                    wmsInWarehouseApply.setApplyUserName(u.getNickName());
                 }
                 if (u.getUserId().toString().equals(wmsInWarehouseApply.getAuditUser())) {
-                    wmsInWarehouseApply.setAuditUserName(u.getUserName());
+                    wmsInWarehouseApply.setAuditUserName(u.getNickName());
                 }
             }
             for (ScmPurchaseSupplier s : suppliers) {

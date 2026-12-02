@@ -24,10 +24,16 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 
     <select id="selectMesProductFinishList" parameterType="MesProductFinish" resultMap="MesProductFinishResult">
         <include refid="selectMesProductFinishVo"/>
-        <where>  
-            <if test="planId != null "> and plan_id like concat('%', #{planId}, '%')</if>
-            <if test="jobId != null "> and job_id like concat('%', #{jobId}, '%')</if>
-            <if test="materialId != null "> and material_id like concat('%', #{materialId}, '%')</if>
+        <where>
+            <if test="planNo != null and planNo != ''">
+                and plan_id in (select id from mes_product_plan where serial_no like concat('%', #{planNo}, '%'))
+            </if>
+             <if test="jobName != null and jobName != '' ">
+                 and job_id in (select id from mes_product_job where name like concat('%',#{jobName},'%'))
+             </if>
+            <if test="productName != null and productName != '' ">
+                and material_id in (select id from wms_material_info where name like concat('%',#{productName},'%'))
+            </if>
             <if test="params.beginFinishDate != null and params.beginFinishDate != '' and params.endFinishDate != null and params.endFinishDate != ''"> and finish_date between #{params.beginFinishDate} and #{params.endFinishDate}</if>
             <if test="batchNo != null  and batchNo != ''"> and batch_no like concat('%', #{batchNo}, '%')</if>
             <if test="status != null  and status != ''"> and status = #{status}</if>

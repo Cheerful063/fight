@@ -37,7 +37,7 @@ public class MesMaterialCheck extends BaseEntity
     private Long materialRequisitionId;
 
     /** 领料单流水 */
-    @ApiModelProperty("领料单流水")
+    @ApiModelProperty("领料单号")
     private String materialRequisitionNo;
 
     /** 物料档案编号 */

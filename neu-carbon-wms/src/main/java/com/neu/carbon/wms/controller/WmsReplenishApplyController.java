@@ -61,11 +61,11 @@ public class WmsReplenishApplyController extends BaseController
         for (WmsReplenishApply wmsReplenishApply : list) {
             for (SysUser u : users) {
                 if(u.getUserId().toString().equals(wmsReplenishApply.getAuditUser())){
-                    wmsReplenishApply.setAuditUserName(u.getUserName());
+                    wmsReplenishApply.setAuditUserName(u.getNickName());
 
                 }
                 if(u.getUserId().toString().equals(wmsReplenishApply.getApplyUser())){
-                    wmsReplenishApply.setApplyUserName(u.getUserName());
+                    wmsReplenishApply.setApplyUserName(u.getNickName());
                 }
             }
         }

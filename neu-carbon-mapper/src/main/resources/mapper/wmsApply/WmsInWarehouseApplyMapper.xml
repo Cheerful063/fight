@@ -32,6 +32,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectWmsInWarehouseApplyVo"/>
         <where>  
             <if test="serialNo != null  and serialNo != ''"> and serial_no like concat('%', #{serialNo}, '%')</if>
+            <if test="contactNo != null and contactNo != ''"> and contract_id in
+                (select id from scm_purchase_contract where contract_no like concat('%', #{contactNo}, '%'))</if>
             <if test="bizBillId != null "> and biz_bill_id = #{bizBillId}</if>
             <if test="bizType != null  and bizType != ''"> and biz_type = #{bizType}</if>
             <if test="supplierId != null "> and supplier_id = #{supplierId}</if>

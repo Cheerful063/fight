@@ -62,7 +62,7 @@ public class MesProductCheckController extends BaseController {
         for (MesProductCheck c : list) {
             for (SysUser u : users) {
                 if (u.getUserId().toString().equals(c.getCheckUser())) {
-                    c.setCheckUserName(u.getUserName());
+                    c.setCheckUserName(u.getNickName());
                 }
             }
 

@@ -30,8 +30,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectMesMaterialCheckList" parameterType="MesMaterialCheck" resultMap="MesMaterialCheckResult">
         <include refid="selectMesMaterialCheckVo"/>
         <where>  
-            <if test="serialNo != null  and serialNo != ''"> and serial_no = #{serialNo}</if>
-            <if test="materialRequisitionId != null "> and material_requisition_id = #{materialRequisitionId}</if>
+            <if test="serialNo != null and serialNo != ''"> and serial_no like concat('%', #{serialNo}, '%')</if>
+            <if test="materialRequisitionNo != null and materialRequisitionNo != ''"> and material_requisition_no like concat('%', #{materialRequisitionNo}, '%')</if>
             <if test="checkUser != null  and checkUser != ''"> and check_user = #{checkUser}</if>
             <if test="params.beginCheckDate != null and params.beginCheckDate != '' and params.endCheckDate != null and params.endCheckDate != ''"> and check_date between #{params.beginCheckDate} and #{params.endCheckDate}</if>
         </where>
