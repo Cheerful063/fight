@@ -44,6 +44,7 @@ public class WmsInWarehouseApplyController extends BaseController {
     @Autowired
     private IScmPurchaseContractService contractService;
 
+
     /**
      * 查询入库申请列表
      */
