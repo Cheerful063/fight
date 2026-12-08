@@ -7,7 +7,10 @@ import com.neu.carbon.scm.domain.ScmPurchaseSupplier;
 import com.neu.carbon.scm.service.IScmPurchaseContractService;
 import com.neu.carbon.scm.service.IScmPurchaseSupplierService;
 import com.neu.carbon.wms.domain.WmsInWarehouseApply;
+import com.neu.carbon.wms.domain.WmsInWarehouseApplyDetail;
+import com.neu.carbon.wms.domain.WmsMaterialInfo;
 import com.neu.carbon.wms.service.IWmsInWarehouseApplyService;
+import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
@@ -43,6 +46,8 @@ public class WmsInWarehouseApplyController extends BaseController {
     private IScmPurchaseSupplierService scmPurchaseSupplierService;
     @Autowired
     private IScmPurchaseContractService contractService;
+    @Autowired
+    private IWmsMaterialInfoService materialInfoService;
 
 
     /**
@@ -67,6 +72,7 @@ public class WmsInWarehouseApplyController extends BaseController {
         List<SysUser> users = userService.selectUserList(new SysUser());
         List<ScmPurchaseSupplier> suppliers = scmPurchaseSupplierService.selectScmPurchaseSupplierList(new ScmPurchaseSupplier());
         List<ScmPurchaseContract> scmPurchaseContracts = contractService.selectScmPurchaseContractList(new ScmPurchaseContract());
+        List<WmsMaterialInfo> materials = materialInfoService.selectWmsMaterialInfoList(new WmsMaterialInfo());
         for (WmsInWarehouseApply wmsInWarehouseApply : list) {
             for (SysUser u : users) {
                 if (u.getUserId().toString().equals(wmsInWarehouseApply.getApplyUser())) {
@@ -84,6 +90,16 @@ public class WmsInWarehouseApplyController extends BaseController {
             for (ScmPurchaseContract c : scmPurchaseContracts) {
                 if(c.getId().equals(wmsInWarehouseApply.getContractId())){
                     wmsInWarehouseApply.setContactNo(c.getContractNo());
+                }
+            }
+
+            if(wmsInWarehouseApply.getWmsInWarehouseApplyDetailList() != null){
+                for (WmsInWarehouseApplyDetail w : wmsInWarehouseApply.getWmsInWarehouseApplyDetailList()) {
+                    for (WmsMaterialInfo m : materials) {
+                        if(m.getId().equals(w.getMaterialId())){
+                            w.setMaterialName(m.getName());
+                        }
+                    }
                 }
             }
         }

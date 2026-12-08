@@ -215,4 +215,23 @@ public class WmsWarehouseMaterialController extends BaseController {
     public AjaxResult remove(@PathVariable Long[] ids) {
         return toAjax(wmsWarehouseMaterialService.deleteWmsWarehouseMaterialByIds(ids));
     }
+
+
+    //获取仓库列表
+    @GetMapping("/warehouseList")
+    public AjaxResult warehouseList() {
+        return AjaxResult.success(warehouseService.selectWmsWarehouseList(new WmsWarehouse()));
+    }
+
+    //获取库区
+    @GetMapping("/regionList")
+    public  AjaxResult regionList() {
+        return  AjaxResult.success(whRegionService.selectWmsWarehouseRegionList(new WmsWarehouseRegion()));
+    }
+
+    //获取库位
+    @GetMapping("/locationList")
+    public AjaxResult locationList(){
+        return AjaxResult.success(whLocationService.selectWmsWarehouseLocationList(new WmsWarehouseLocation()));
+    }
 }

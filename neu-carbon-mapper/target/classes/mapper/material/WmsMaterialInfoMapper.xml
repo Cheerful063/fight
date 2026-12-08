@@ -29,12 +29,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectWmsMaterialInfoVo"/>
         <where>  
             <if test="categoryId != null "> and category_id = #{categoryId}</if>
-            <if test="code != null  and code != ''"> and code = #{code}</if>
+            <if test="code != null  and code != ''"> and code like concat('%', #{code}, '%')</if>
             <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
             <if test="model != null  and model != ''"> and model like concat('%', #{model}, '%')</if>
             <if test="specification != null  and specification != ''"> and specification like concat('%', #{specification}, '%')</if>
             <if test="unit != null  and unit != ''"> and unit like concat('%', #{unit}, '%')</if>
             <if test="type != null  and type != ''"> and type = #{type}</if>
+            <if test="price != null  and price != ''"> and price like concat('%', #{price}, '%')</if>
         </where>
     </select>
     

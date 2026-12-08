@@ -9,12 +9,13 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 入库申请对象 wms_in_warehouse_apply
  * 
  * @author neuedu
- * @date 2026-11-24
+ * @date 2026-12-07
  */
 @ApiModel("入库申请")
 public class WmsInWarehouseApply extends BaseEntity
@@ -33,7 +34,6 @@ public class WmsInWarehouseApply extends BaseEntity
 
     /** 业务单据编号 */
     @ApiModelProperty("业务单据编号")
-    @Excel(name = "业务单据编号")
     private Long bizBillId;
 
     /** 业务类型：1生产入库2采购入库3领料出库4发货出库 */
@@ -45,11 +45,13 @@ public class WmsInWarehouseApply extends BaseEntity
     @ApiModelProperty("供应商编号")
     @Excel(name = "供应商编号")
     private Long supplierId;
+    private String supplierName;
 
     /** 合同编号 */
     @ApiModelProperty("合同编号")
     @Excel(name = "合同编号")
     private Long contractId;
+    private String contactNo;
 
     /** 合同类型：1采购合同2销售合同 */
     @ApiModelProperty("合同类型：1采购合同2销售合同")
@@ -65,6 +67,7 @@ public class WmsInWarehouseApply extends BaseEntity
     @ApiModelProperty("申请人")
     @Excel(name = "申请人")
     private String applyUser;
+    private String applyUserName;
 
     /** 申请日期 */
     @ApiModelProperty(value="申请日期",example = "2021-09-10")
@@ -81,6 +84,7 @@ public class WmsInWarehouseApply extends BaseEntity
     @ApiModelProperty("审核人")
     @Excel(name = "审核人")
     private String auditUser;
+    private String auditUserName;
 
     /** 审核日期 */
     @ApiModelProperty(value="审核日期",example = "2021-09-10")
@@ -103,12 +107,44 @@ public class WmsInWarehouseApply extends BaseEntity
     @Excel(name = "单据状态：0未入库1已入库")
     private String billStatus;
 
-    private String supplierName;
-    private String applyUserName;
-    private String auditUserName;
-    private String contactNo;
+    /** 入库申请明细信息 */
+	@ApiModelProperty(hidden = true)
+    private List<WmsInWarehouseApplyDetail> wmsInWarehouseApplyDetailList;
 
-    public void setId(Long id) 
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
+
+
+    public String getContactNo() {
+        return contactNo;
+    }
+
+    public void setContactNo(String contactNo) {
+        this.contactNo = contactNo;
+    }
+
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -253,36 +289,14 @@ public class WmsInWarehouseApply extends BaseEntity
         return billStatus;
     }
 
-    public String getSupplierName() {
-        return supplierName;
+    public List<WmsInWarehouseApplyDetail> getWmsInWarehouseApplyDetailList()
+    {
+        return wmsInWarehouseApplyDetailList;
     }
 
-    public void setSupplierName(String supplierName) {
-        this.supplierName = supplierName;
-    }
-
-    public String getApplyUserName() {
-        return applyUserName;
-    }
-
-    public void setApplyUserName(String applyUserName) {
-        this.applyUserName = applyUserName;
-    }
-
-    public String getAuditUserName() {
-        return auditUserName;
-    }
-
-    public void setAuditUserName(String auditUserName) {
-        this.auditUserName = auditUserName;
-    }
-
-    public String getContactNo() {
-        return contactNo;
-    }
-
-    public void setContactNo(String contactNo) {
-        this.contactNo = contactNo;
+    public void setWmsInWarehouseApplyDetailList(List<WmsInWarehouseApplyDetail> wmsInWarehouseApplyDetailList)
+    {
+        this.wmsInWarehouseApplyDetailList = wmsInWarehouseApplyDetailList;
     }
 
     @Override
@@ -305,6 +319,7 @@ public class WmsInWarehouseApply extends BaseEntity
             .append("auditComment", getAuditComment())
             .append("remark", getRemark())
             .append("billStatus", getBillStatus())
+            .append("wmsInWarehouseApplyDetailList", getWmsInWarehouseApplyDetailList())
             .toString();
     }
 }
