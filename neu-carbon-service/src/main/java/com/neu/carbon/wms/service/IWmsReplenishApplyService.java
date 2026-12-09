@@ -7,7 +7,7 @@ import com.neu.carbon.wms.domain.WmsReplenishApply;
  * 补货申请Service接口
  * 
  * @author neuedu
- * @date 2026-11-24
+ * @date 2026-12-08
  */
 public interface IWmsReplenishApplyService 
 {

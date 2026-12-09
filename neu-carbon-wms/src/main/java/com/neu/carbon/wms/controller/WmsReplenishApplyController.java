@@ -2,8 +2,8 @@ package com.neu.carbon.wms.controller;
 
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
-import com.neu.carbon.wms.domain.WmsReplenishApply;
-import com.neu.carbon.wms.service.IWmsReplenishApplyService;
+import com.neu.carbon.wms.domain.*;
+import com.neu.carbon.wms.service.*;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
@@ -29,13 +29,21 @@ import java.util.List;
  */
 @Api(tags = {"补货申请"})
 @RestController
-@RequestMapping("/wmsApply/replenishApplyAudit")
+@RequestMapping(path = {"/wmsApply/replenishApplyAudit","/wmsApply/replenishApply"})
 public class WmsReplenishApplyController extends BaseController
 {
     @Autowired
     private IWmsReplenishApplyService wmsReplenishApplyService;
     @Autowired
     private ISysUserService userService;
+    @Autowired
+    private IWmsMaterialInfoService materialInfoService;
+    @Autowired
+    private IWmsWarehouseService warehouseService;
+    @Autowired
+    private IWmsWarehouseLocationService locationService;
+    @Autowired
+    private IWmsWarehouseRegionService regionService;
     /**
      * 查询补货申请列表
      */
@@ -57,7 +65,10 @@ public class WmsReplenishApplyController extends BaseController
 
     public void translate(List<WmsReplenishApply> list){
         List<SysUser> users = userService.selectUserList(new SysUser());
-
+        List<WmsMaterialInfo> materials = materialInfoService.selectWmsMaterialInfoList(new WmsMaterialInfo());
+        List<WmsWarehouse> wmsWarehouses = warehouseService.selectWmsWarehouseList(new WmsWarehouse());
+        List<WmsWarehouseRegion> wmsWarehouseRegions = regionService.selectWmsWarehouseRegionList(new WmsWarehouseRegion());
+        List<WmsWarehouseLocation> locations = locationService.selectWmsWarehouseLocationList(new WmsWarehouseLocation());
         for (WmsReplenishApply wmsReplenishApply : list) {
             for (SysUser u : users) {
                 if(u.getUserId().toString().equals(wmsReplenishApply.getAuditUser())){
@@ -68,6 +79,35 @@ public class WmsReplenishApplyController extends BaseController
                     wmsReplenishApply.setApplyUserName(u.getNickName());
                 }
             }
+
+            if(wmsReplenishApply.getWmsReplenishApplyDetailList() != null){
+                for (WmsReplenishApplyDetail w : wmsReplenishApply.getWmsReplenishApplyDetailList()) {
+                    for (WmsMaterialInfo m : materials) {
+                        if(m.getId().equals(w.getMaterialId())){
+                            w.setMaterialName(m.getName());
+                        }
+                    }
+
+                    for (WmsWarehouse house : wmsWarehouses) {
+                        if(house.getId().equals(w.getWarehouseId())){
+                            w.setWarehouseName(house.getName());
+                        }
+                    }
+
+                    for (WmsWarehouseRegion region : wmsWarehouseRegions) {
+                        if(region.getId().equals(w.getWhRegionId())){
+                            w.setWhRegionName(region.getName());
+                        }
+                    }
+
+                    for (WmsWarehouseLocation location : locations) {
+                        if(location.getId().equals(w.getWhLocationId())){
+                            w.setWhLocationName(location.getName());
+                        }
+                    }
+                }
+            }
+
         }
     }
 

@@ -9,12 +9,13 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 补货申请对象 wms_replenish_apply
  * 
  * @author neuedu
- * @date 2026-11-24
+ * @date 2026-12-08
  */
 @ApiModel("补货申请")
 public class WmsReplenishApply extends BaseEntity
@@ -40,6 +41,7 @@ public class WmsReplenishApply extends BaseEntity
     @ApiModelProperty("申请人")
     @Excel(name = "申请人")
     private String applyUser;
+    private String applyUserName;
 
     /** 申请日期 */
     @ApiModelProperty(value="申请日期",example = "2021-09-10")
@@ -56,6 +58,7 @@ public class WmsReplenishApply extends BaseEntity
     @ApiModelProperty("审核人")
     @Excel(name = "审核人")
     private String auditUser;
+    private String auditUserName;
 
     /** 审核日期 */
     @ApiModelProperty(value="审核日期",example = "2021-09-10")
@@ -77,10 +80,27 @@ public class WmsReplenishApply extends BaseEntity
     @Excel(name = "是否生成采购申请1是0否")
     private String purchaseApplyFlag;
 
-    private String auditUserName;
-    private String applyUserName;
+    /** 补货申请明细信息 */
+	@ApiModelProperty(hidden = true)
+    private List<WmsReplenishApplyDetail> wmsReplenishApplyDetailList;
 
-    public void setId(Long id) 
+    public String getApplyUserName() {
+        return applyUserName;
+    }
+
+    public void setApplyUserName(String applyUserName) {
+        this.applyUserName = applyUserName;
+    }
+
+    public String getAuditUserName() {
+        return auditUserName;
+    }
+
+    public void setAuditUserName(String auditUserName) {
+        this.auditUserName = auditUserName;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -180,20 +200,14 @@ public class WmsReplenishApply extends BaseEntity
         return purchaseApplyFlag;
     }
 
-    public String getAuditUserName() {
-        return auditUserName;
+    public List<WmsReplenishApplyDetail> getWmsReplenishApplyDetailList()
+    {
+        return wmsReplenishApplyDetailList;
     }
 
-    public void setAuditUserName(String auditUserName) {
-        this.auditUserName = auditUserName;
-    }
-
-    public String getApplyUserName() {
-        return applyUserName;
-    }
-
-    public void setApplyUserName(String applyUserName) {
-        this.applyUserName = applyUserName;
+    public void setWmsReplenishApplyDetailList(List<WmsReplenishApplyDetail> wmsReplenishApplyDetailList)
+    {
+        this.wmsReplenishApplyDetailList = wmsReplenishApplyDetailList;
     }
 
     @Override
@@ -211,6 +225,7 @@ public class WmsReplenishApply extends BaseEntity
             .append("auditComment", getAuditComment())
             .append("remark", getRemark())
             .append("purchaseApplyFlag", getPurchaseApplyFlag())
+            .append("wmsReplenishApplyDetailList", getWmsReplenishApplyDetailList())
             .toString();
     }
 }
