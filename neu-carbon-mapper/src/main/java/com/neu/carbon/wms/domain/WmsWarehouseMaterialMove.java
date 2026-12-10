@@ -11,75 +11,85 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import java.util.Date;
 
 /**
- * 移库信息对象 wms_warehouse_material_move
+ * 移库记录对象 wms_warehouse_material_move
  * 
  * @author neuedu
- * @date 2022-07-05
+ * @date 2026-12-10
  */
-@ApiModel("移库信息")
+@ApiModel("移库记录")
 public class WmsWarehouseMaterialMove extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
 
     /** 编号 */
     @ApiModelProperty("编号")
+    @Excel(name = "编号")
     private Long id;
 
-    /** 物料 */
-    @ApiModelProperty("物料")
-    @Excel(name = "物料")
+    /** 物料档案id */
+    @ApiModelProperty("物料档案id")
+    @Excel(name = "物料档案id")
     private Long materialId;
+    private String materialName;
 
-    /** 源仓库 */
-    @ApiModelProperty("源仓库")
-    @Excel(name = "源仓库")
+    /** 源仓库id */
+    @ApiModelProperty("源仓库id")
+    @Excel(name = "源仓库id")
     private Long sourceWarehouseId;
+    private String sourceWarehouseName;
 
-    /** 源库区 */
-    @ApiModelProperty("源库区")
-    @Excel(name = "源库区")
+
+    /** 源库区id */
+    @ApiModelProperty("源库区id")
+    @Excel(name = "源库区id")
     private Long sourceRegionId;
+    private String sourceRegionName;
 
-    /** 源库位 */
-    @ApiModelProperty("源库位")
-    @Excel(name = "源库位")
+    /** 源库位id */
+    @ApiModelProperty("源库位id")
+    @Excel(name = "源库位id")
     private Long sourceLocationId;
+    private String sourceLocationName;
 
     /** 批号 */
     @ApiModelProperty("批号")
     @Excel(name = "批号")
     private String batchNo;
 
-    /** 目标仓库 */
-    @ApiModelProperty("目标仓库")
-    @Excel(name = "目标仓库")
+    /** 目标仓库id */
+    @ApiModelProperty("目标仓库id")
+    @Excel(name = "目标仓库id")
     private Long targetWarehouseId;
+    private String targetWarehouseName;
 
-    /** 目标库区 */
-    @ApiModelProperty("目标库区")
-    @Excel(name = "目标库区")
+    /** 目标库区id */
+    @ApiModelProperty("目标库区id")
+    @Excel(name = "目标库区id")
     private Long targetRegionId;
+    private String targetRegionName;
 
-    /** 目标库位 */
-    @ApiModelProperty("目标库位")
-    @Excel(name = "目标库位")
+    /** 目标库位id */
+    @ApiModelProperty("目标库位id")
+    @Excel(name = "目标库位id")
     private Long targetLocationId;
+    private String targetLocationName;
 
     /** 移出数量 */
     @ApiModelProperty("移出数量")
     @Excel(name = "移出数量")
-    private Double moveQuantity;
+    private Long moveQuantity;
 
     /** 移库时间 */
-    @ApiModelProperty(value="移库时间",example = "2021-09-10 10:20:40")
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    @Excel(name = "移库时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss")
+    @ApiModelProperty(value="移库时间",example = "2021-09-10")
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    @Excel(name = "移库时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date operateDate;
 
     /** 执行人 */
     @ApiModelProperty("执行人")
     @Excel(name = "执行人")
     private String operateUser;
+    private String operateUserName;
 
     /** 移库原因 */
     @ApiModelProperty("移库原因")
@@ -90,43 +100,88 @@ public class WmsWarehouseMaterialMove extends BaseEntity
     @ApiModelProperty("状态：0未执行1已执行")
     @Excel(name = "状态：0未执行1已执行")
     private String status;
-    
-    /** 物料名称 */
-    @ApiModelProperty("物料名称")
-    @Excel(name = "物料名称")
-    private String materialName;
-    
-    /** 源仓库 */
-    @ApiModelProperty("源仓库名")
-    @Excel(name = "源仓库名")
-    private String sourceWarehouseName;
 
-    /** 源库区 */
-    @ApiModelProperty("源库区名")
-    @Excel(name = "源库区名")
-    private String sourceRegionName;
+    /** 备注 */
+    @ApiModelProperty("备注")
+    @Excel(name = "备注")
+    private String remark;
 
-    /** 源库位 */
-    @ApiModelProperty("源库位名")
-    @Excel(name = "源库位名")
-    private String sourceLocationName;
-    
-    /** 源仓库 */
-    @ApiModelProperty("目标仓库名")
-    @Excel(name = "目标仓库名")
-    private String targetWarehouseName;
 
-    /** 源库区 */
-    @ApiModelProperty("目标库区名")
-    @Excel(name = "目标库区名")
-    private String targetRegionName;
+    public String getMaterialName() {
+        return materialName;
+    }
 
-    /** 源库位 */
-    @ApiModelProperty("目标库位名")
-    @Excel(name = "目标库位名")
-    private String targetLocationName;
+    public void setMaterialName(String materialName) {
+        this.materialName = materialName;
+    }
 
-    public void setId(Long id) 
+    public String getSourceWarehouseName() {
+        return sourceWarehouseName;
+    }
+
+    public void setSourceWarehouseName(String sourceWarehouseName) {
+        this.sourceWarehouseName = sourceWarehouseName;
+    }
+
+    public String getSourceRegionName() {
+        return sourceRegionName;
+    }
+
+    public void setSourceRegionName(String sourceRegionName) {
+        this.sourceRegionName = sourceRegionName;
+    }
+
+    public String getSourceLocationName() {
+        return sourceLocationName;
+    }
+
+    public void setSourceLocationName(String sourceLocationName) {
+        this.sourceLocationName = sourceLocationName;
+    }
+
+    public String getTargetWarehouseName() {
+        return targetWarehouseName;
+    }
+
+    public void setTargetWarehouseName(String targetWarehouseName) {
+        this.targetWarehouseName = targetWarehouseName;
+    }
+
+    public String getTargetRegionName() {
+        return targetRegionName;
+    }
+
+    public void setTargetRegionName(String targetRegionName) {
+        this.targetRegionName = targetRegionName;
+    }
+
+    public String getTargetLocationName() {
+        return targetLocationName;
+    }
+
+    public void setTargetLocationName(String targetLocationName) {
+        this.targetLocationName = targetLocationName;
+    }
+
+    public String getOperateUserName() {
+        return operateUserName;
+    }
+
+    public void setOperateUserName(String operateUserName) {
+        this.operateUserName = operateUserName;
+    }
+
+    @Override
+    public String getRemark() {
+        return remark;
+    }
+
+    @Override
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -207,12 +262,12 @@ public class WmsWarehouseMaterialMove extends BaseEntity
     {
         return targetLocationId;
     }
-    public void setMoveQuantity(Double moveQuantity) 
+    public void setMoveQuantity(Long moveQuantity) 
     {
         this.moveQuantity = moveQuantity;
     }
 
-    public Double getMoveQuantity() 
+    public Long getMoveQuantity() 
     {
         return moveQuantity;
     }
@@ -253,63 +308,7 @@ public class WmsWarehouseMaterialMove extends BaseEntity
         return status;
     }
 
-    public String getMaterialName() {
-		return materialName;
-	}
-
-	public void setMaterialName(String materialName) {
-		this.materialName = materialName;
-	}
-
-	public String getSourceWarehouseName() {
-		return sourceWarehouseName;
-	}
-
-	public void setSourceWarehouseName(String sourceWarehouseName) {
-		this.sourceWarehouseName = sourceWarehouseName;
-	}
-
-	public String getSourceRegionName() {
-		return sourceRegionName;
-	}
-
-	public void setSourceRegionName(String sourceRegionName) {
-		this.sourceRegionName = sourceRegionName;
-	}
-
-	public String getSourceLocationName() {
-		return sourceLocationName;
-	}
-
-	public void setSourceLocationName(String sourceLocationName) {
-		this.sourceLocationName = sourceLocationName;
-	}
-
-	public String getTargetWarehouseName() {
-		return targetWarehouseName;
-	}
-
-	public void setTargetWarehouseName(String targetWarehouseName) {
-		this.targetWarehouseName = targetWarehouseName;
-	}
-
-	public String getTargetRegionName() {
-		return targetRegionName;
-	}
-
-	public void setTargetRegionName(String targetRegionName) {
-		this.targetRegionName = targetRegionName;
-	}
-
-	public String getTargetLocationName() {
-		return targetLocationName;
-	}
-
-	public void setTargetLocationName(String targetLocationName) {
-		this.targetLocationName = targetLocationName;
-	}
-
-	@Override
+    @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())
