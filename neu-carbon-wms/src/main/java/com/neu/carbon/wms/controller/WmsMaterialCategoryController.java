@@ -44,6 +44,7 @@ public class WmsMaterialCategoryController extends BaseController
     })
     public AjaxResult list(WmsMaterialCategory wmsMaterialCategory)
     {
+        startPage();
         List<WmsMaterialCategory> list = wmsMaterialCategoryService.selectWmsMaterialCategoryList(wmsMaterialCategory);
         return AjaxResult.success(list);
     }
