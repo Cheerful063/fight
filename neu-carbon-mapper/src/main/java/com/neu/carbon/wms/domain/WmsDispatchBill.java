@@ -9,6 +9,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 车辆调度单对象 wms_dispatch_bill
@@ -40,11 +41,16 @@ public class WmsDispatchBill extends BaseEntity
     @ApiModelProperty("出库单id")
     @Excel(name = "出库单id")
     private Long outWarehouseId;
+    private String outWarehouseNo;
 
     /** 销售订单id */
     @ApiModelProperty("销售订单id")
     @Excel(name = "销售订单id")
     private Long saleOrderId;
+
+    /** 车辆调度单明细信息 */
+    @ApiModelProperty(hidden = true)
+    private List<WmsDispatchBillDetail> wmsDispatchBillDetailList;
 
     private Long customerId;
     private String customerName;
@@ -57,6 +63,24 @@ public class WmsDispatchBill extends BaseEntity
     private String carrierUser;
     private Long distance;
 
+
+    public String getOutWarehouseNo() {
+        return outWarehouseNo;
+    }
+
+    public void setOutWarehouseNo(String outWarehouseNo) {
+        this.outWarehouseNo = outWarehouseNo;
+    }
+
+    public List<WmsDispatchBillDetail> getWmsDispatchBillDetailList()
+    {
+        return wmsDispatchBillDetailList;
+    }
+
+    public void setWmsDispatchBillDetailList(List<WmsDispatchBillDetail> wmsDispatchBillDetailList)
+    {
+        this.wmsDispatchBillDetailList = wmsDispatchBillDetailList;
+    }
     public String getCarrierUser() {
         return carrierUser;
     }
@@ -192,6 +216,7 @@ public class WmsDispatchBill extends BaseEntity
             .append("outWarehouseId", getOutWarehouseId())
             .append("saleOrderId", getSaleOrderId())
             .append("remark", getRemark())
+            .append("wmsDispatchBillDetailList", getWmsDispatchBillDetailList())
             .toString();
     }
 }

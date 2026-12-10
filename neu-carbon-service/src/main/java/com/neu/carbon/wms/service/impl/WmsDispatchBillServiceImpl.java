@@ -1,11 +1,18 @@
 package com.neu.carbon.wms.service.impl;
 
-import java.util.List;
+import com.neu.carbon.wms.domain.WmsDispatchBill;
+import com.neu.carbon.wms.domain.WmsDispatchBillDetail;
+import com.neu.carbon.wms.mapper.WmsDispatchBillMapper;
+import com.neu.carbon.wms.service.IWmsDispatchBillService;
+import com.neu.common.enums.SerialNoPrefix;
+import com.neu.common.utils.StringUtils;
+import com.neu.smty.utils.CodeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.neu.carbon.wms.mapper.WmsDispatchBillMapper;
-import com.neu.carbon.wms.domain.WmsDispatchBill;
-import com.neu.carbon.wms.service.IWmsDispatchBillService;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 车辆调度单Service业务层处理
@@ -49,10 +56,14 @@ public class WmsDispatchBillServiceImpl implements IWmsDispatchBillService
      * @param wmsDispatchBill 车辆调度单
      * @return 结果
      */
+    @Transactional
     @Override
     public int insertWmsDispatchBill(WmsDispatchBill wmsDispatchBill)
     {
-        return wmsDispatchBillMapper.insertWmsDispatchBill(wmsDispatchBill);
+        wmsDispatchBill.setSerialNo(CodeUtil.getSerialNo(SerialNoPrefix.DD));
+        int rows = wmsDispatchBillMapper.insertWmsDispatchBill(wmsDispatchBill);
+        insertWmsDispatchBillDetail(wmsDispatchBill);
+        return rows;
     }
 
     /**
@@ -61,9 +72,12 @@ public class WmsDispatchBillServiceImpl implements IWmsDispatchBillService
      * @param wmsDispatchBill 车辆调度单
      * @return 结果
      */
+    @Transactional
     @Override
     public int updateWmsDispatchBill(WmsDispatchBill wmsDispatchBill)
     {
+        wmsDispatchBillMapper.deleteWmsDispatchBillDetailByDispatchBillId(wmsDispatchBill.getId());
+        insertWmsDispatchBillDetail(wmsDispatchBill);
         return wmsDispatchBillMapper.updateWmsDispatchBill(wmsDispatchBill);
     }
 
@@ -73,9 +87,11 @@ public class WmsDispatchBillServiceImpl implements IWmsDispatchBillService
      * @param ids 需要删除的车辆调度单ID
      * @return 结果
      */
+    @Transactional
     @Override
     public int deleteWmsDispatchBillByIds(Long[] ids)
     {
+        wmsDispatchBillMapper.deleteWmsDispatchBillDetailByDispatchBillIds(ids);
         return wmsDispatchBillMapper.deleteWmsDispatchBillByIds(ids);
     }
 
@@ -85,9 +101,35 @@ public class WmsDispatchBillServiceImpl implements IWmsDispatchBillService
      * @param id 车辆调度单ID
      * @return 结果
      */
+    @Transactional
     @Override
     public int deleteWmsDispatchBillById(Long id)
     {
+        wmsDispatchBillMapper.deleteWmsDispatchBillDetailByDispatchBillId(id);
         return wmsDispatchBillMapper.deleteWmsDispatchBillById(id);
+    }
+
+    /**
+     * 新增车辆调度单明细信息
+     * 
+     * @param wmsDispatchBill 车辆调度单对象
+     */
+    public void insertWmsDispatchBillDetail(WmsDispatchBill wmsDispatchBill)
+    {
+        List<WmsDispatchBillDetail> wmsDispatchBillDetailList = wmsDispatchBill.getWmsDispatchBillDetailList();
+        Long id = wmsDispatchBill.getId();
+        if (StringUtils.isNotNull(wmsDispatchBillDetailList))
+        {
+            List<WmsDispatchBillDetail> list = new ArrayList<WmsDispatchBillDetail>();
+            for (WmsDispatchBillDetail wmsDispatchBillDetail : wmsDispatchBillDetailList)
+            {
+                wmsDispatchBillDetail.setDispatchBillId(id);
+                list.add(wmsDispatchBillDetail);
+            }
+            if (list.size() > 0)
+            {
+                wmsDispatchBillMapper.batchWmsDispatchBillDetail(list);
+            }
+        }
     }
 }

@@ -79,6 +79,7 @@ public class WmsDispatchBillController extends BaseController {
                     wmsDispatchBill.setContactTel(a.getContactTel());
                     wmsDispatchBill.setDistance(a.getDistance());
                     wmsDispatchBill.setCarrierUser(a.getCarrierUser());
+                    wmsDispatchBill.setOutWarehouseNo(a.getOutWarehouseNo());
 
                 }
             }

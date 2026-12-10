@@ -13,6 +13,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="remark"    column="remark"    />
     </resultMap>
 
+    <resultMap id="WmsDispatchBillWmsDispatchBillDetailResult" type="WmsDispatchBill" extends="WmsDispatchBillResult">
+        <collection property="wmsDispatchBillDetailList" notNullColumn="id" javaType="java.util.List" resultMap="WmsDispatchBillDetailResult" />
+    </resultMap>
+
+    <resultMap type="WmsDispatchBillDetail" id="WmsDispatchBillDetailResult">
+        <result property="id"    column="id"    />
+        <result property="dispatchBillId"    column="dispatch_bill_id"    />
+        <result property="dispatchBillNo"    column="dispatch_bill_no"    />
+        <result property="plateNo"    column="plate_no"    />
+        <result property="driver"    column="driver"    />
+        <result property="contactTel"    column="contact_tel"    />
+        <result property="load"    column="load"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
     <sql id="selectWmsDispatchBillVo">
         select id, serial_no, carrier_apply_id, out_warehouse_id, sale_order_id, remark from wms_dispatch_bill
     </sql>
@@ -20,16 +35,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectWmsDispatchBillList" parameterType="WmsDispatchBill" resultMap="WmsDispatchBillResult">
         <include refid="selectWmsDispatchBillVo"/>
         <where>  
-            <if test="serialNo != null  and serialNo != ''"> and serial_no = #{serialNo}</if>
+            <if test="serialNo != null  and serialNo != ''"> and serial_no like concat('%', #{serialNo}, '%')</if>
             <if test="carrierApplyId != null "> and carrier_apply_id = #{carrierApplyId}</if>
-            <if test="outWarehouseId != null "> and out_warehouse_id = #{outWarehouseId}</if>
-            <if test="saleOrderId != null "> and sale_order_id = #{saleOrderId}</if>
+
+            <if test="carrierNo != null  and carrierNo != ''">
+                and carrier_apply_id in (select id from wms_carrier_apply where serial_no like concat('%', #{carrierNo}, '%'))
+            </if>
         </where>
     </select>
     
-    <select id="selectWmsDispatchBillById" parameterType="Long" resultMap="WmsDispatchBillResult">
-        <include refid="selectWmsDispatchBillVo"/>
-        where id = #{id}
+    <select id="selectWmsDispatchBillById" parameterType="Long" resultMap="WmsDispatchBillWmsDispatchBillDetailResult">
+        select a.id, a.serial_no, a.carrier_apply_id, a.out_warehouse_id, a.sale_order_id, a.remark,
+            b.id, b.dispatch_bill_id, b.dispatch_bill_no, b.plate_no, b.driver, b.contact_tel, b.load, b.remark
+        from wms_dispatch_bill a
+        left join wms_dispatch_bill_detail b on b.dispatch_bill_id = a.id
+        where a.id = #{id}
     </select>
         
     <insert id="insertWmsDispatchBill" parameterType="WmsDispatchBill" useGeneratedKeys="true" keyProperty="id">
@@ -72,4 +92,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
+    
+    <delete id="deleteWmsDispatchBillDetailByDispatchBillIds" parameterType="String">
+        delete from wms_dispatch_bill_detail where dispatch_bill_id in 
+        <foreach item="dispatchBillId" collection="array" open="(" separator="," close=")">
+            #{dispatchBillId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteWmsDispatchBillDetailByDispatchBillId" parameterType="Long">
+        delete from wms_dispatch_bill_detail where dispatch_bill_id = #{dispatchBillId}
+    </delete>
+
+    <insert id="batchWmsDispatchBillDetail">
+        insert into wms_dispatch_bill_detail(  dispatch_bill_id, dispatch_bill_no, plate_no, driver, contact_tel, `load`, remark) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            (  #{item.dispatchBillId}, #{item.dispatchBillNo}, #{item.plateNo}, #{item.driver}, #{item.contactTel}, #{item.load}, #{item.remark})
+        </foreach>
+    </insert>
 </mapper>
