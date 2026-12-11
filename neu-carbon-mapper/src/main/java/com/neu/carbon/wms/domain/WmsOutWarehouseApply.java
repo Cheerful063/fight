@@ -9,6 +9,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * 出库申请对象 wms_out_warehouse_apply
@@ -49,7 +50,7 @@ public class WmsOutWarehouseApply extends BaseEntity
     @ApiModelProperty("合同编号")
     @Excel(name = "合同编号")
     private Long contractId;
-    private Long contractNo;
+    private String contractNo;
 
     /** 合同类型：1采购合同2销售合同 */
     @ApiModelProperty("合同类型：1采购合同2销售合同")
@@ -103,7 +104,24 @@ public class WmsOutWarehouseApply extends BaseEntity
     @ApiModelProperty("单据状态：0未出库1已出库")
     private String billStatus;
 
-    public void setId(Long id) 
+     /** 出库申请明细信息 */
+    @ApiModelProperty(hidden = true)
+    private List<WmsOutWarehouseApplyDetail> wmsOutWarehouseApplyDetailList;
+
+
+    public List<WmsOutWarehouseApplyDetail> getWmsOutWarehouseApplyDetailList() {
+        return wmsOutWarehouseApplyDetailList;
+    }
+
+    public void setWmsOutWarehouseApplyDetailList(List<WmsOutWarehouseApplyDetail> wmsOutWarehouseApplyDetailList) {
+        this.wmsOutWarehouseApplyDetailList = wmsOutWarehouseApplyDetailList;
+    }
+
+    private String bizBillNo;
+    public String getBizBillNo() { return bizBillNo; }
+    public void setBizBillNo(String bizBillNo) { this.bizBillNo = bizBillNo; }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -272,11 +290,11 @@ public class WmsOutWarehouseApply extends BaseEntity
         this.customerName = customerName;
     }
 
-    public Long getContractNo() {
+    public String getContractNo() {
         return contractNo;
     }
 
-    public void setContractNo(Long contractNo) {
+    public void setContractNo(String contractNo) {
         this.contractNo = contractNo;
     }
 
@@ -300,6 +318,7 @@ public class WmsOutWarehouseApply extends BaseEntity
             .append("auditComment", getAuditComment())
             .append("remark", getRemark())
             .append("billStatus", getBillStatus())
+            .append("wmsOutWarehouseApplyDetailList", getWmsOutWarehouseApplyDetailList())
             .toString();
     }
 }

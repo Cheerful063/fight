@@ -2,10 +2,14 @@ package com.neu.carbon.wms.controller;
 
 import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
+import com.neu.carbon.scm.domain.ScmSaleContract;
 import com.neu.carbon.scm.domain.ScmSaleCustomer;
+import com.neu.carbon.scm.domain.ScmSaleDelivery;
+import com.neu.carbon.scm.service.IScmSaleContractService;
 import com.neu.carbon.scm.service.IScmSaleCustomerService;
-import com.neu.carbon.wms.domain.WmsOutWarehouseApply;
-import com.neu.carbon.wms.service.IWmsOutWarehouseApplyService;
+import com.neu.carbon.scm.service.IScmSaleDeliveryService;
+import com.neu.carbon.wms.domain.*;
+import com.neu.carbon.wms.service.*;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
@@ -31,7 +35,7 @@ import java.util.List;
  */
 @Api(tags = {"出库申请"})
 @RestController
-@RequestMapping("/wmsApply/outWarehouseApplyAudit")
+@RequestMapping(path = {"/wmsApply/outWarehouseApplyAudit","/wmsApply/outWarehouseApply"})
 public class WmsOutWarehouseApplyController extends BaseController {
     @Autowired
     private IWmsOutWarehouseApplyService wmsOutWarehouseApplyService;
@@ -39,7 +43,18 @@ public class WmsOutWarehouseApplyController extends BaseController {
     private ISysUserService userService;
     @Autowired
     private IScmSaleCustomerService customerService;
-
+    @Autowired
+    private IScmSaleContractService contractService;
+    @Autowired
+    private IWmsMaterialInfoService materialInfoService;
+    @Autowired
+    private IWmsWarehouseService warehouseService;
+    @Autowired
+    private IWmsWarehouseLocationService warehouseLocationService;
+    @Autowired
+    private IWmsWarehouseRegionService warehouseRegionService;
+    @Autowired
+    private IScmSaleDeliveryService deliveryService;
     /**
      * 查询出库申请列表
      */
@@ -61,6 +76,12 @@ public class WmsOutWarehouseApplyController extends BaseController {
     public void translate(List<WmsOutWarehouseApply> list) {
         List<SysUser> users = userService.selectUserList(new SysUser());
         List<ScmSaleCustomer> customers = customerService.selectScmSaleCustomerList(new ScmSaleCustomer());
+        List<ScmSaleContract> scmSaleContracts = contractService.selectScmSaleContractList(new ScmSaleContract());
+        List<WmsMaterialInfo> materials = materialInfoService.selectWmsMaterialInfoList(new WmsMaterialInfo());
+        List<WmsWarehouse> wmsWarehouses = warehouseService.selectWmsWarehouseList(new WmsWarehouse());
+        List<WmsWarehouseLocation> locations = warehouseLocationService.selectWmsWarehouseLocationList(new WmsWarehouseLocation());
+        List<WmsWarehouseRegion> wmsWarehouseRegions = warehouseRegionService.selectWmsWarehouseRegionList(new WmsWarehouseRegion());
+        List<ScmSaleDelivery> scmSaleDeliveries = deliveryService.selectScmSaleDeliveryList(new ScmSaleDelivery());
 
         for (WmsOutWarehouseApply wmsOutWarehouseApply : list) {
             for (SysUser u : users) {
@@ -70,6 +91,7 @@ public class WmsOutWarehouseApplyController extends BaseController {
                 if (u.getUserId().toString().equals(wmsOutWarehouseApply.getAuditUser())) {
                     wmsOutWarehouseApply.setAuditUserName(u.getNickName());
                 }
+
             }
 
             for (ScmSaleCustomer c : customers) {
@@ -77,6 +99,45 @@ public class WmsOutWarehouseApplyController extends BaseController {
                     wmsOutWarehouseApply.setCustomerName(c.getName());
                 }
             }
+
+            for (ScmSaleDelivery d : scmSaleDeliveries) {
+                if(d.getId().equals(wmsOutWarehouseApply.getBizBillId())){
+                    wmsOutWarehouseApply.setBizBillNo(d.getDeliveryNo());
+                }
+            }
+
+            for (ScmSaleContract scmSaleContract : scmSaleContracts) {
+                if(scmSaleContract.getId().equals(wmsOutWarehouseApply.getContractId())){
+                    wmsOutWarehouseApply.setContractNo(scmSaleContract.getContractNo());
+                }
+            }
+
+            if(wmsOutWarehouseApply.getWmsOutWarehouseApplyDetailList() != null){
+                for (WmsOutWarehouseApplyDetail w : wmsOutWarehouseApply.getWmsOutWarehouseApplyDetailList()) {
+                    for (WmsMaterialInfo m : materials) {
+                        if(m.getId().equals(w.getMaterialId())){
+                            w.setMaterialName(m.getName());
+                        }
+                    }
+                    for (WmsWarehouse wmsWarehouse : wmsWarehouses) {
+                        if(wmsWarehouse.getId().equals(w.getWarehouseId())){
+                            w.setWarehouseName(wmsWarehouse.getName());
+                        }
+                    }
+                    for (WmsWarehouseLocation location : locations) {
+                        if(location.getId().equals(w.getWhLocationId())){
+                            w.setWhLocationName(location.getName());
+                        }
+                    }
+                    for (WmsWarehouseRegion wmsWarehouseRegion : wmsWarehouseRegions) {
+                        if(wmsWarehouseRegion.getId().equals(w.getWhRegionId())){
+                            w.setWhRegionName(wmsWarehouseRegion.getName());
+                        }
+                    }
+                }
+            }
+
+
         }
     }
 

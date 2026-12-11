@@ -24,6 +24,24 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="billStatus"    column="bill_status"    />
     </resultMap>
 
+    <resultMap id="WmsOutWarehouseApplyWmsOutWarehouseApplyDetailResult" type="WmsOutWarehouseApply" extends="WmsOutWarehouseApplyResult">
+        <collection property="wmsOutWarehouseApplyDetailList" notNullColumn="id" javaType="java.util.List" resultMap="WmsOutWarehouseApplyDetailResult" />
+    </resultMap>
+
+    <resultMap type="WmsOutWarehouseApplyDetail" id="WmsOutWarehouseApplyDetailResult">
+        <result property="id"    column="id"    />
+        <result property="applyId"    column="apply_id"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="warehouseId"    column="warehouse_id"    />
+        <result property="whLocationId"    column="wh_location_id"    />
+        <result property="whRegionId"    column="wh_region_id"    />
+        <result property="outQuantity"    column="out_quantity"    />
+        <result property="serialNo"    column="serial_no"    />
+        <result property="batchNo"    column="batch_no"    />
+        <result property="productDate"    column="product_date"    />
+        <result property="manufacturer"    column="manufacturer"    />
+    </resultMap>
+
     <sql id="selectWmsOutWarehouseApplyVo">
         select id, serial_no, biz_bill_id, biz_type, customer_id, contract_id, contract_type, apply_type, apply_user, apply_time, apply_status, audit_user, audit_time, audit_status, audit_comment, remark, bill_status from wms_out_warehouse_apply
     </sql>
@@ -32,8 +50,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectWmsOutWarehouseApplyVo"/>
         <where>  
             <if test="bizBillId != null "> and biz_bill_id like concat('%', #{bizBillId}, '%')</if>
-            <if test="serialNo != null and serialNo != '' "> and serial_no like concat('%', #{serialNo}, '%')</if>
             <if test="bizType != null  and bizType != ''"> and biz_type = #{bizType}</if>
+            <if test="customerId != null "> and customer_id = #{customerId}</if>
             <if test="contractType != null  and contractType != ''"> and contract_type = #{contractType}</if>
             <if test="applyUser != null  and applyUser != ''"> and apply_user = #{applyUser}</if>
             <if test="params.beginApplyTime != null and params.beginApplyTime != '' and params.endApplyTime != null and params.endApplyTime != ''"> and apply_time between #{params.beginApplyTime} and #{params.endApplyTime}</if>
@@ -45,9 +63,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
     
-    <select id="selectWmsOutWarehouseApplyById" parameterType="Long" resultMap="WmsOutWarehouseApplyResult">
-        <include refid="selectWmsOutWarehouseApplyVo"/>
-        where id = #{id}
+    <select id="selectWmsOutWarehouseApplyById" parameterType="Long" resultMap="WmsOutWarehouseApplyWmsOutWarehouseApplyDetailResult">
+        select a.id, a.serial_no, a.biz_bill_id, a.biz_type, a.customer_id, a.contract_id, a.contract_type, a.apply_type, a.apply_user, a.apply_time, a.apply_status, a.audit_user, a.audit_time, a.audit_status, a.audit_comment, a.remark, a.bill_status,
+            b.id, b.apply_id, b.material_id, b.warehouse_id, b.wh_location_id, b.wh_region_id, b.out_quantity, b.serial_no, b.batch_no, b.product_date, b.manufacturer
+        from wms_out_warehouse_apply a
+        left join wms_out_warehouse_apply_detail b on b.apply_id = a.id
+        where a.id = #{id}
     </select>
         
     <insert id="insertWmsOutWarehouseApply" parameterType="WmsOutWarehouseApply" useGeneratedKeys="true" keyProperty="id">
@@ -123,4 +144,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
+    
+    <delete id="deleteWmsOutWarehouseApplyDetailByApplyIds" parameterType="String">
+        delete from wms_out_warehouse_apply_detail where apply_id in 
+        <foreach item="applyId" collection="array" open="(" separator="," close=")">
+            #{applyId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteWmsOutWarehouseApplyDetailByApplyId" parameterType="Long">
+        delete from wms_out_warehouse_apply_detail where apply_id = #{applyId}
+    </delete>
+
+    <insert id="batchWmsOutWarehouseApplyDetail">
+        insert into wms_out_warehouse_apply_detail(  apply_id, material_id, warehouse_id, wh_location_id, wh_region_id, out_quantity, serial_no, batch_no, product_date, manufacturer) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            (  #{item.applyId}, #{item.materialId}, #{item.warehouseId}, #{item.whLocationId}, #{item.whRegionId}, #{item.outQuantity}, #{item.serialNo}, #{item.batchNo}, #{item.productDate}, #{item.manufacturer})
+        </foreach>
+    </insert>
 </mapper>

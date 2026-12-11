@@ -7,7 +7,7 @@ import com.neu.carbon.wms.domain.WmsOutWarehouseApply;
  * 出库申请Service接口
  * 
  * @author neuedu
- * @date 2026-11-27
+ * @date 2026-12-10
  */
 public interface IWmsOutWarehouseApplyService 
 {
