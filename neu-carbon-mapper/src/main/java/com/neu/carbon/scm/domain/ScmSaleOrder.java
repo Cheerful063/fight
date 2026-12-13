@@ -10,6 +10,7 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 销售订单对象 scm_sale_order
@@ -87,7 +88,30 @@ public class ScmSaleOrder extends BaseEntity
     @Excel(name = "审核意见")
     private String auditComment;
 
-    public void setId(Long id) 
+    private String contact;
+    private String contactTel;
+
+    /** 订单明细信息 */
+    @ApiModelProperty(hidden = true)
+    private List<ScmSaleOrderDetail> scmSaleOrderDetailList;
+
+    public String getContact() {
+        return contact;
+    }
+
+    public void setContact(String contact) {
+        this.contact = contact;
+    }
+
+    public String getContactTel() {
+        return contactTel;
+    }
+
+    public void setContactTel(String contactTel) {
+        this.contactTel = contactTel;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }
@@ -220,6 +244,16 @@ public class ScmSaleOrder extends BaseEntity
         this.auditUserName = auditUserName;
     }
 
+    public List<ScmSaleOrderDetail> getScmSaleOrderDetailList()
+    {
+        return scmSaleOrderDetailList;
+    }
+
+    public void setScmSaleOrderDetailList(List<ScmSaleOrderDetail> scmSaleOrderDetailList)
+    {
+        this.scmSaleOrderDetailList = scmSaleOrderDetailList;
+    }
+
     @Override
     public String toString() {
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
@@ -236,6 +270,7 @@ public class ScmSaleOrder extends BaseEntity
             .append("auditStatus", getAuditStatus())
             .append("auditComment", getAuditComment())
             .append("remark", getRemark())
+            .append("scmSaleOrderDetailList", getScmSaleOrderDetailList())
             .toString();
     }
 }

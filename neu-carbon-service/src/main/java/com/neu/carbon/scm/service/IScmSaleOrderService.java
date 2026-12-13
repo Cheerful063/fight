@@ -7,7 +7,7 @@ import com.neu.carbon.scm.domain.ScmSaleOrder;
  * 销售订单Service接口
  * 
  * @author neuedu
- * @date 2026-11-25
+ * @date 2026-12-13
  */
 public interface IScmSaleOrderService 
 {

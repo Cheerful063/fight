@@ -4,8 +4,11 @@ import com.github.xiaoymin.knife4j.annotations.DynamicParameter;
 import com.github.xiaoymin.knife4j.annotations.DynamicResponseParameters;
 import com.neu.carbon.scm.domain.ScmSaleCustomer;
 import com.neu.carbon.scm.domain.ScmSaleOrder;
+import com.neu.carbon.scm.domain.ScmSaleOrderDetail;
 import com.neu.carbon.scm.service.IScmSaleCustomerService;
 import com.neu.carbon.scm.service.IScmSaleOrderService;
+import com.neu.carbon.wms.domain.WmsMaterialInfo;
+import com.neu.carbon.wms.service.IWmsMaterialInfoService;
 import com.neu.common.annotation.Log;
 import com.neu.common.core.controller.BaseController;
 import com.neu.common.core.domain.AjaxResult;
@@ -31,7 +34,7 @@ import java.util.List;
  */
 @Api(tags = {"销售订单"})
 @RestController
-@RequestMapping("/sale/saleOrder")
+@RequestMapping(path = {"/sale/saleOrder","/sale/order"})
 public class ScmSaleOrderController extends BaseController {
     @Autowired
     private IScmSaleOrderService scmSaleOrderService;
@@ -39,6 +42,9 @@ public class ScmSaleOrderController extends BaseController {
     private IScmSaleCustomerService customerService;
     @Autowired
     private ISysUserService userService;
+    @Autowired
+    private IWmsMaterialInfoService materialInfoService;
+
 
     /**
      * 查询销售订单列表
@@ -61,11 +67,13 @@ public class ScmSaleOrderController extends BaseController {
     public void translate(List<ScmSaleOrder> list) {
         List<ScmSaleCustomer> customers = customerService.selectScmSaleCustomerList(new ScmSaleCustomer());
         List<SysUser> users = userService.selectUserList(new SysUser());
-
+        List<WmsMaterialInfo> materials = materialInfoService.selectWmsMaterialInfoList(new WmsMaterialInfo());
         for (ScmSaleOrder scmSaleOrder : list) {
             for (ScmSaleCustomer c : customers) {
                 if (c.getId().equals(scmSaleOrder.getCustomerId())) {
                     scmSaleOrder.setCustomerName(c.getName());
+                    scmSaleOrder.setContact(c.getContact());
+                    scmSaleOrder.setContactTel(c.getContactTel());
                 }
             }
             for (SysUser u : users) {
@@ -74,6 +82,19 @@ public class ScmSaleOrderController extends BaseController {
                 }
                 if(u.getUserId().toString().equals(scmSaleOrder.getAuditUser())){
                     scmSaleOrder.setAuditUserName(u.getNickName());
+                }
+            }
+
+            if(scmSaleOrder.getScmSaleOrderDetailList() != null){
+                for (ScmSaleOrderDetail scmSaleOrderDetail : scmSaleOrder.getScmSaleOrderDetailList()) {
+                    for (WmsMaterialInfo material : materials) {
+                        if(material.getId().equals(scmSaleOrderDetail.getMaterialId())) {
+                            scmSaleOrderDetail.setMaterialName(material.getName());
+                            scmSaleOrderDetail.setMaterialModel(material.getModel());
+                            scmSaleOrderDetail.setMaterialSpec(material.getSpecification());
+                            scmSaleOrderDetail.setMaterialUnit(material.getUnit());
+                        }
+                    }
                 }
             }
         }

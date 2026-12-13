@@ -1,17 +1,24 @@
 package com.neu.carbon.scm.service.impl;
 
-import java.util.List;
+import com.neu.carbon.scm.domain.ScmSaleOrder;
+import com.neu.carbon.scm.domain.ScmSaleOrderDetail;
+import com.neu.carbon.scm.mapper.ScmSaleOrderMapper;
+import com.neu.carbon.scm.service.IScmSaleOrderService;
+import com.neu.common.enums.SerialNoPrefix;
+import com.neu.common.utils.StringUtils;
+import com.neu.smty.utils.CodeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.neu.carbon.scm.mapper.ScmSaleOrderMapper;
-import com.neu.carbon.scm.domain.ScmSaleOrder;
-import com.neu.carbon.scm.service.IScmSaleOrderService;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 销售订单Service业务层处理
  * 
  * @author neuedu
- * @date 2026-11-25
+ * @date 2026-12-13
  */
 @Service
 public class ScmSaleOrderServiceImpl implements IScmSaleOrderService 
@@ -49,10 +56,14 @@ public class ScmSaleOrderServiceImpl implements IScmSaleOrderService
      * @param scmSaleOrder 销售订单
      * @return 结果
      */
+    @Transactional
     @Override
     public int insertScmSaleOrder(ScmSaleOrder scmSaleOrder)
     {
-        return scmSaleOrderMapper.insertScmSaleOrder(scmSaleOrder);
+        scmSaleOrder.setOrderNo(CodeUtil.getSerialNo(SerialNoPrefix.XSDD));
+        int rows = scmSaleOrderMapper.insertScmSaleOrder(scmSaleOrder);
+        insertScmSaleOrderDetail(scmSaleOrder);
+        return rows;
     }
 
     /**
@@ -61,9 +72,12 @@ public class ScmSaleOrderServiceImpl implements IScmSaleOrderService
      * @param scmSaleOrder 销售订单
      * @return 结果
      */
+    @Transactional
     @Override
     public int updateScmSaleOrder(ScmSaleOrder scmSaleOrder)
     {
+        scmSaleOrderMapper.deleteScmSaleOrderDetailByOrderId(scmSaleOrder.getId());
+        insertScmSaleOrderDetail(scmSaleOrder);
         return scmSaleOrderMapper.updateScmSaleOrder(scmSaleOrder);
     }
 
@@ -73,9 +87,11 @@ public class ScmSaleOrderServiceImpl implements IScmSaleOrderService
      * @param ids 需要删除的销售订单ID
      * @return 结果
      */
+    @Transactional
     @Override
     public int deleteScmSaleOrderByIds(Long[] ids)
     {
+        scmSaleOrderMapper.deleteScmSaleOrderDetailByOrderIds(ids);
         return scmSaleOrderMapper.deleteScmSaleOrderByIds(ids);
     }
 
@@ -85,9 +101,35 @@ public class ScmSaleOrderServiceImpl implements IScmSaleOrderService
      * @param id 销售订单ID
      * @return 结果
      */
+    @Transactional
     @Override
     public int deleteScmSaleOrderById(Long id)
     {
+        scmSaleOrderMapper.deleteScmSaleOrderDetailByOrderId(id);
         return scmSaleOrderMapper.deleteScmSaleOrderById(id);
+    }
+
+    /**
+     * 新增订单明细信息
+     * 
+     * @param scmSaleOrder 销售订单对象
+     */
+    public void insertScmSaleOrderDetail(ScmSaleOrder scmSaleOrder)
+    {
+        List<ScmSaleOrderDetail> scmSaleOrderDetailList = scmSaleOrder.getScmSaleOrderDetailList();
+        Long id = scmSaleOrder.getId();
+        if (StringUtils.isNotNull(scmSaleOrderDetailList))
+        {
+            List<ScmSaleOrderDetail> list = new ArrayList<ScmSaleOrderDetail>();
+            for (ScmSaleOrderDetail scmSaleOrderDetail : scmSaleOrderDetailList)
+            {
+                scmSaleOrderDetail.setOrderId(id);
+                list.add(scmSaleOrderDetail);
+            }
+            if (list.size() > 0)
+            {
+                scmSaleOrderMapper.batchScmSaleOrderDetail(list);
+            }
+        }
     }
 }
