@@ -31,8 +31,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="serialNo != null  and serialNo != ''"> and serial_no like concat('%', #{serialNo}, '%')</if>
             <if test="materialId != null "> and material_id = #{materialId}</if>
 
-            <if test="whRegionId != null "> and whRegion_id = #{whRegionId}</if>
-            <if test="whLocationId != null "> and whLocation_id = #{whLocationId}</if>
+            <if test="whRegionId != null "> and wh_region_id = #{whRegionId}</if>
+            <if test="whLocationId != null "> and wh_location_id = #{whLocationId}</if>
             <if test="warehouseId != null "> and warehouse_id = #{warehouseId}</if>
 
             <if test="batchNo != null  and batchNo != ''"> and batch_no like concat('%', #{batchNo}, '%')</if>
